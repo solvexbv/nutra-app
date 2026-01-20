@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Search, Plus, Building2, Package, FileText, CheckCircle2, Clock, ChevronDown, ChevronRight, ExternalLink, Archive, Trash2, X, Check, ArrowLeft, Bell, Upload, Download, Edit2, TrendingUp, ArrowUpRight, ArrowDownRight, Home, Globe, HelpCircle, Languages, Filter, Beaker, AlertTriangle, MapPin, Calendar, CheckSquare, Star, Settings, Users, Lock, Briefcase } from 'lucide-react';
+import { Search, Plus, Building2, Package, FileText, CheckCircle2, Clock, ChevronDown, ChevronRight, ExternalLink, Archive, Trash2, X, Check, ArrowLeft, Bell, Upload, Download, Edit2, TrendingUp, ArrowUpRight, ArrowDownRight, Home, Globe, HelpCircle, Languages, Filter, Beaker, AlertTriangle, MapPin, Calendar, CheckSquare, Star, Settings, Users, Lock, Briefcase, Send, Mail, Copy, Clipboard, Menu } from 'lucide-react';
 import { AreaChart, Area, PieChart as RechartsPie, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 // Translations
@@ -8,8 +8,9 @@ const translations = {
     dashboard: 'Dashboard', requests: 'Aanvragen', suppliers: 'Leveranciers', ingredients: 'Ingrediënten', discovery: 'Discovery', collapse: 'Inklappen', search: 'Zoeken...',
     welcomeBack: 'Welkom terug! Hier is een overzicht van je activiteiten.', newRequest: 'Nieuwe aanvraag', totalRequests: 'Totaal Aanvragen', pending: 'In Behandeling', approved: 'Goedgekeurd', rejected: 'Afgewezen', suppliersLabel: 'Leveranciers',
     requestsOverTime: 'Aanvragen Over Tijd', last6Months: 'Laatste 6 maanden', suppliersByCountry: 'Leveranciers per Land', distribution: 'Verdeling', topCategories: 'Top Categorieën', viewAll: 'Bekijk alle', recentRequests: 'Recente Aanvragen',
+    countryNetherlands: 'Nederland', countryGermany: 'Duitsland', countryBelgium: 'België', countryOther: 'Overig',
     manageRequests: 'Beheer je leveranciersaanvragen per project', searchPlaceholder: 'Zoeken...', archive: 'Archief', showActive: 'Toon actief', addSupplier: 'Leverancier', supplier: 'Leverancier', ingredient: 'Ingrediënt',
-    pricePerKg: 'Prijs/kg', moq: 'MOQ', leadTime: 'Levertijd', progress: 'Voortgang', status: 'Status', response: 'Reactie', spec: 'Spec', sample: 'Sample', noRequestsFound: 'Geen aanvragen gevonden',
+    pricePerKg: 'Prijs/kg', moq: 'MOQ', leadTime: 'Levertijd', progress: 'Voortgang', status: 'Status', response: 'Reactie', spec: 'Spec', sample: 'Sample', bbd: 'THT', bbdLong: 'Ten minste houdbaar tot', noRequestsFound: 'Geen aanvragen gevonden',
     noArchivedRequests: 'Geen gearchiveerde aanvragen.', startAddingRequest: 'Begin met het toevoegen van een aanvraag.', backToRequests: 'Terug naar aanvragen', newRequestTitle: 'Nieuwe Aanvraag',
     sendRequestToSuppliers: 'Verstuur een aanvraag naar één of meerdere leveranciers', project: 'Project', selectOrCreateProject: 'Selecteer of maak nieuw project', selectSuppliers: 'Selecteer leveranciers',
     priceInfo: 'Prijsinformatie (optioneel)', notes: 'Notities', anyRemarks: 'Eventuele opmerkingen...', willBeCreated: 'wordt aangemaakt', selectAtLeastOne: 'Selecteer minimaal één leverancier', cancel: 'Annuleren', sendRequests: 'Aanvragen versturen',
@@ -83,17 +84,43 @@ const translations = {
     tutorialDiscovery: 'Discovery', tutorialDiscoveryDesc: 'Ontdek nieuwe leveranciers via onze database. Zoek op ingrediënt en vind de perfecte match.',
     tutorialSettings: 'Instellingen', tutorialSettingsDesc: 'Beheer je account, bedrijfsgegevens en teaminstellingen.',
     tutorialComplete: 'Je bent klaar!', tutorialCompleteDesc: 'Je kent nu de basis. Veel succes met Nutrada!',
+    welcomeTitle: 'Welkom bij Nutrada', welcomeSubtitle: 'Jouw leveranciers- en ingrediëntenbeheer op één plek', welcomePoint1Title: 'Leverancierskennis', welcomePoint1Desc: 'Deel het assortiment van al je huidige leveranciers met heel je team.', welcomePoint2Title: 'Aanvragen beheren', welcomePoint2Desc: 'Volg de voortgang van al je leveranciersaanvragen op één plek. Track prijzen, samples en specificaties.', welcomePoint3Title: 'RFQs in één keer versturen', welcomePoint3Desc: 'Verstuur een aanvraag naar meerdere leveranciers tegelijk, in plaats van talloze emails.', welcomeGetStarted: 'Aan de slag',
     next: 'Volgende', previous: 'Vorige', finish: 'Afsluiten', skipTutorial: 'Overslaan',
     watchVideo: 'Bekijk video', watchVideoFirst: 'Bekijk eerst de introductievideo',
     linked: 'Gekoppeld', notLinked: 'Niet gekoppeld', linkToInventory: 'Koppelen', unlinkFromInventory: 'Ontkoppelen', inYourInventory: 'In je inventaris', notInInventory: 'Niet in inventaris',
     supplierCatalog: 'Productcatalogus', linkStatus: 'Status',
+    // RFQ Section
+    rfq: 'RFQ', rfqWizard: 'Nieuwe RFQ', rfqDescription: 'Verstuur aanvragen naar meerdere leveranciers',
+    rfqStep1: 'Project', rfqStep2: 'Ingrediënten', rfqStep3: 'Leveranciers', rfqStep4: 'Versturen',
+    rfqProjectName: 'Projectnaam', rfqProjectNamePlaceholder: 'Bijv. Nieuwe Proteïne Reep Q1',
+    rfqDeadline: 'Deadline', rfqDeadlineOptional: 'optioneel',
+    rfqAddIngredient: 'Ingrediënt toevoegen', rfqSelectIngredient: 'Selecteer of voeg toe',
+    rfqVolume: 'Volume', rfqVolumeUnit: 'kg', rfqSpecs: 'Specificaties', rfqSpecsPlaceholder: 'Bijv. biologisch, min 80% proteïne',
+    rfqSuppliersInNetwork: 'leveranciers in je netwerk', rfqNoSuppliersInNetwork: 'Geen leveranciers in je netwerk',
+    rfqSelectSuppliers: 'Selecteer leveranciers om aan te schrijven', rfqSelectedSuppliers: 'geselecteerd',
+    rfqOtherSuppliers: 'Andere leveranciers', rfqReviewTitle: 'Review & Verstuur',
+    rfqReviewDescription: 'Controleer je aanvraag en verstuur per leverancier',
+    rfqEmailPreview: 'Email preview', rfqCopyEmail: 'Kopieer email', rfqOpenInMail: 'Open in mail',
+    rfqEmailCopied: 'Email gekopieerd!', rfqIngredients: 'ingrediënten', rfqBack: 'Terug', rfqNext: 'Volgende',
+    rfqSend: 'Verstuur aanvragen', rfqCreateProject: 'Project aanmaken', rfqNoIngredients: 'Voeg minimaal één ingrediënt toe',
+    rfqNoSuppliers: 'Selecteer minimaal één leverancier', rfqProjectRequired: 'Projectnaam is verplicht',
+    rfqNewIngredient: 'Nieuw ingrediënt aanmaken', rfqAddToDatabase: 'Wordt toegevoegd aan je database',
+    rfqMoqWarning: 'MOQ is hoger dan gevraagd volume', rfqYourVolume: 'Jouw volume', rfqSupplierMoq: 'Leverancier MOQ',
+    rfqSendViaEmail: 'Verstuur per email', rfqSendManually: 'Zelf versturen', rfqCopyRequest: 'Kopieer aanvraag',
+    rfqMarkAsSent: 'Markeer als verstuurd', rfqMarkedAsSent: 'Gemarkeerd als verstuurd',
+    rfqExcludedCount: 'uitgesloten', rfqAllExcluded: 'Alle ingrediënten uitgesloten',
+    rfqAddAnotherIngredient: 'Nog een ingrediënt toevoegen',
+    rfqSentViaEmail: 'Verstuurd per email', rfqSentManually: 'Handmatig verstuurd', rfqSentViaCopy: 'Gekopieerd naar klembord',
+    editProduct: 'Bewerk product', saveProduct: 'Opslaan', cancelEdit: 'Annuleren',
+    emailTemplate: 'E-mail template', emailTemplateDesc: 'Pas de standaard e-mail aan die wordt gegenereerd bij een RFQ aanvraag', emailSubjectTemplate: 'Onderwerp template', emailBodyTemplate: 'Bericht template', templateVariables: 'Beschikbare variabelen', saveTemplate: 'Template opslaan', templateSaved: 'Template opgeslagen',
   },
   en: {
     dashboard: 'Dashboard', requests: 'Requests', suppliers: 'Suppliers', ingredients: 'Ingredients', discovery: 'Discovery', collapse: 'Collapse', search: 'Search...',
     welcomeBack: 'Welcome back! Here\'s an overview of your activities.', newRequest: 'New request', totalRequests: 'Total Requests', pending: 'Pending', approved: 'Approved', rejected: 'Rejected', suppliersLabel: 'Suppliers',
     requestsOverTime: 'Requests Over Time', last6Months: 'Last 6 months', suppliersByCountry: 'Suppliers by Country', distribution: 'Distribution', topCategories: 'Top Categories', viewAll: 'View all', recentRequests: 'Recent Requests',
+    countryNetherlands: 'Netherlands', countryGermany: 'Germany', countryBelgium: 'Belgium', countryOther: 'Other',
     manageRequests: 'Manage your supplier requests per project', searchPlaceholder: 'Search...', archive: 'Archive', showActive: 'Show active', addSupplier: 'Supplier', supplier: 'Supplier', ingredient: 'Ingredient',
-    pricePerKg: 'Price/kg', moq: 'MOQ', leadTime: 'Lead Time', progress: 'Progress', status: 'Status', response: 'Response', spec: 'Spec', sample: 'Sample', noRequestsFound: 'No requests found',
+    pricePerKg: 'Price/kg', moq: 'MOQ', leadTime: 'Lead Time', progress: 'Progress', status: 'Status', response: 'Response', spec: 'Spec', sample: 'Sample', bbd: 'BBD', bbdLong: 'Best Before Date', noRequestsFound: 'No requests found',
     noArchivedRequests: 'No archived requests.', startAddingRequest: 'Start by adding a request.', backToRequests: 'Back to requests', newRequestTitle: 'New Request',
     sendRequestToSuppliers: 'Send a request to one or more suppliers', project: 'Project', selectOrCreateProject: 'Select or create new project', selectSuppliers: 'Select suppliers',
     priceInfo: 'Price information (optional)', notes: 'Notes', anyRemarks: 'Any remarks...', willBeCreated: 'will be created', selectAtLeastOne: 'Select at least one supplier', cancel: 'Cancel', sendRequests: 'Send requests',
@@ -167,17 +194,43 @@ const translations = {
     tutorialDiscovery: 'Discovery', tutorialDiscoveryDesc: 'Discover new suppliers through our database. Search by ingredient and find the perfect match.',
     tutorialSettings: 'Settings', tutorialSettingsDesc: 'Manage your account, company details and team settings.',
     tutorialComplete: 'You\'re all set!', tutorialCompleteDesc: 'You now know the basics. Good luck with Nutrada!',
+    welcomeTitle: 'Welcome to Nutrada', welcomeSubtitle: 'Your supplier and ingredient management in one place', welcomePoint1Title: 'Supplier knowledge', welcomePoint1Desc: 'Share the product range of all your current suppliers with your entire team.', welcomePoint2Title: 'Manage inquiries', welcomePoint2Desc: 'Track the progress of all your supplier requests in one place. Monitor prices, samples and specifications.', welcomePoint3Title: 'Send RFQs at once', welcomePoint3Desc: 'Send a request to multiple suppliers at once, instead of countless emails.', welcomeGetStarted: 'Get started',
     next: 'Next', previous: 'Previous', finish: 'Finish', skipTutorial: 'Skip',
     watchVideo: 'Watch video', watchVideoFirst: 'Watch the intro video first',
     linked: 'Linked', notLinked: 'Not linked', linkToInventory: 'Link', unlinkFromInventory: 'Unlink', inYourInventory: 'In your inventory', notInInventory: 'Not in inventory',
     supplierCatalog: 'Product Catalog', linkStatus: 'Status',
+    // RFQ Section
+    rfq: 'RFQ', rfqWizard: 'New RFQ', rfqDescription: 'Send requests to multiple suppliers',
+    rfqStep1: 'Project', rfqStep2: 'Ingredients', rfqStep3: 'Suppliers', rfqStep4: 'Send',
+    rfqProjectName: 'Project name', rfqProjectNamePlaceholder: 'E.g. New Protein Bar Q1',
+    rfqDeadline: 'Deadline', rfqDeadlineOptional: 'optional',
+    rfqAddIngredient: 'Add ingredient', rfqSelectIngredient: 'Select or add new',
+    rfqVolume: 'Volume', rfqVolumeUnit: 'kg', rfqSpecs: 'Specifications', rfqSpecsPlaceholder: 'E.g. organic, min 80% protein',
+    rfqSuppliersInNetwork: 'suppliers in your network', rfqNoSuppliersInNetwork: 'No suppliers in your network',
+    rfqSelectSuppliers: 'Select suppliers to contact', rfqSelectedSuppliers: 'selected',
+    rfqOtherSuppliers: 'Other suppliers', rfqReviewTitle: 'Review & Send',
+    rfqReviewDescription: 'Review your request and send per supplier',
+    rfqEmailPreview: 'Email preview', rfqCopyEmail: 'Copy email', rfqOpenInMail: 'Open in mail',
+    rfqEmailCopied: 'Email copied!', rfqIngredients: 'ingredients', rfqBack: 'Back', rfqNext: 'Next',
+    rfqSend: 'Send requests', rfqCreateProject: 'Create project', rfqNoIngredients: 'Add at least one ingredient',
+    rfqNoSuppliers: 'Select at least one supplier', rfqProjectRequired: 'Project name is required',
+    rfqNewIngredient: 'Create new ingredient', rfqAddToDatabase: 'Will be added to your database',
+    rfqMoqWarning: 'MOQ is higher than requested volume', rfqYourVolume: 'Your volume', rfqSupplierMoq: 'Supplier MOQ',
+    rfqSendViaEmail: 'Send via email', rfqSendManually: 'Send manually', rfqCopyRequest: 'Copy request',
+    rfqMarkAsSent: 'Mark as sent', rfqMarkedAsSent: 'Marked as sent',
+    rfqExcludedCount: 'excluded', rfqAllExcluded: 'All ingredients excluded',
+    rfqAddAnotherIngredient: 'Add another ingredient',
+    rfqSentViaEmail: 'Sent via email', rfqSentManually: 'Sent manually', rfqSentViaCopy: 'Copied to clipboard',
+    editProduct: 'Edit product', saveProduct: 'Save',
+    emailTemplate: 'Email template', emailTemplateDesc: 'Customize the default email generated for RFQ requests', emailSubjectTemplate: 'Subject template', emailBodyTemplate: 'Message template', templateVariables: 'Available variables', saveTemplate: 'Save template', templateSaved: 'Template saved',
   },
   de: {
     dashboard: 'Dashboard', requests: 'Anfragen', suppliers: 'Lieferanten', ingredients: 'Zutaten', discovery: 'Entdecken', collapse: 'Einklappen', search: 'Suchen...',
     welcomeBack: 'Willkommen zurück! Hier ist eine Übersicht Ihrer Aktivitäten.', newRequest: 'Neue Anfrage', totalRequests: 'Gesamtanfragen', pending: 'Ausstehend', approved: 'Genehmigt', rejected: 'Abgelehnt', suppliersLabel: 'Lieferanten',
     requestsOverTime: 'Anfragen im Zeitverlauf', last6Months: 'Letzte 6 Monate', suppliersByCountry: 'Lieferanten nach Land', distribution: 'Verteilung', topCategories: 'Top-Kategorien', viewAll: 'Alle anzeigen', recentRequests: 'Letzte Anfragen',
+    countryNetherlands: 'Niederlande', countryGermany: 'Deutschland', countryBelgium: 'Belgien', countryOther: 'Sonstige',
     manageRequests: 'Verwalten Sie Ihre Lieferantenanfragen pro Projekt', searchPlaceholder: 'Suchen...', archive: 'Archiv', showActive: 'Aktive anzeigen', addSupplier: 'Lieferant', supplier: 'Lieferant', ingredient: 'Zutat',
-    pricePerKg: 'Preis/kg', moq: 'MOQ', leadTime: 'Lieferzeit', progress: 'Fortschritt', status: 'Status', response: 'Antwort', spec: 'Spez.', sample: 'Muster', noRequestsFound: 'Keine Anfragen gefunden',
+    pricePerKg: 'Preis/kg', moq: 'MOQ', leadTime: 'Lieferzeit', progress: 'Fortschritt', status: 'Status', response: 'Antwort', spec: 'Spez.', sample: 'Muster', bbd: 'MHD', bbdLong: 'Mindesthaltbarkeitsdatum', noRequestsFound: 'Keine Anfragen gefunden',
     noArchivedRequests: 'Keine archivierten Anfragen.', startAddingRequest: 'Beginnen Sie mit dem Hinzufügen einer Anfrage.', backToRequests: 'Zurück zu Anfragen', newRequestTitle: 'Neue Anfrage',
     sendRequestToSuppliers: 'Senden Sie eine Anfrage an einen oder mehrere Lieferanten', project: 'Projekt', selectOrCreateProject: 'Projekt auswählen oder erstellen', selectSuppliers: 'Lieferanten auswählen',
     priceInfo: 'Preisinformationen (optional)', notes: 'Notizen', anyRemarks: 'Eventuelle Bemerkungen...', willBeCreated: 'wird erstellt', selectAtLeastOne: 'Mindestens einen Lieferanten auswählen', cancel: 'Abbrechen', sendRequests: 'Anfragen senden',
@@ -250,10 +303,35 @@ const translations = {
     tutorialDiscovery: 'Entdecken', tutorialDiscoveryDesc: 'Entdecken Sie neue Lieferanten über unsere Datenbank. Suchen Sie nach Zutaten und finden Sie die perfekte Übereinstimmung.',
     tutorialSettings: 'Einstellungen', tutorialSettingsDesc: 'Verwalten Sie Ihr Konto, Firmendaten und Teameinstellungen.',
     tutorialComplete: 'Sie sind bereit!', tutorialCompleteDesc: 'Sie kennen jetzt die Grundlagen. Viel Erfolg mit Nutrada!',
+    welcomeTitle: 'Willkommen bei Nutrada', welcomeSubtitle: 'Ihre Lieferanten- und Zutatenverwaltung an einem Ort', welcomePoint1Title: 'Lieferantenwissen', welcomePoint1Desc: 'Teilen Sie das Sortiment aller Ihrer aktuellen Lieferanten mit Ihrem gesamten Team.', welcomePoint2Title: 'Anfragen verwalten', welcomePoint2Desc: 'Verfolgen Sie den Fortschritt aller Lieferantenanfragen an einem Ort. Überwachen Sie Preise, Muster und Spezifikationen.', welcomePoint3Title: 'RFQs auf einmal senden', welcomePoint3Desc: 'Senden Sie eine Anfrage an mehrere Lieferanten gleichzeitig, anstatt unzählige E-Mails.', welcomeGetStarted: 'Loslegen',
     next: 'Weiter', previous: 'Zurück', finish: 'Fertig', skipTutorial: 'Überspringen',
     watchVideo: 'Video ansehen', watchVideoFirst: 'Zuerst das Einführungsvideo ansehen',
     linked: 'Verknüpft', notLinked: 'Nicht verknüpft', linkToInventory: 'Verknüpfen', unlinkFromInventory: 'Trennen', inYourInventory: 'In Ihrem Inventar', notInInventory: 'Nicht im Inventar',
     supplierCatalog: 'Produktkatalog', linkStatus: 'Status',
+    // RFQ Section
+    rfq: 'RFQ', rfqWizard: 'Neue RFQ', rfqDescription: 'Anfragen an mehrere Lieferanten senden',
+    rfqStep1: 'Projekt', rfqStep2: 'Zutaten', rfqStep3: 'Lieferanten', rfqStep4: 'Senden',
+    rfqProjectName: 'Projektname', rfqProjectNamePlaceholder: 'Z.B. Neuer Proteinriegel Q1',
+    rfqDeadline: 'Frist', rfqDeadlineOptional: 'optional',
+    rfqAddIngredient: 'Zutat hinzufügen', rfqSelectIngredient: 'Auswählen oder hinzufügen',
+    rfqVolume: 'Volumen', rfqVolumeUnit: 'kg', rfqSpecs: 'Spezifikationen', rfqSpecsPlaceholder: 'Z.B. bio, min 80% Protein',
+    rfqSuppliersInNetwork: 'Lieferanten in Ihrem Netzwerk', rfqNoSuppliersInNetwork: 'Keine Lieferanten in Ihrem Netzwerk',
+    rfqSelectSuppliers: 'Lieferanten zum Kontaktieren auswählen', rfqSelectedSuppliers: 'ausgewählt',
+    rfqOtherSuppliers: 'Andere Lieferanten', rfqReviewTitle: 'Überprüfen & Senden',
+    rfqReviewDescription: 'Überprüfen Sie Ihre Anfrage und senden Sie pro Lieferant',
+    rfqEmailPreview: 'E-Mail-Vorschau', rfqCopyEmail: 'E-Mail kopieren', rfqOpenInMail: 'In Mail öffnen',
+    rfqEmailCopied: 'E-Mail kopiert!', rfqIngredients: 'Zutaten', rfqBack: 'Zurück', rfqNext: 'Weiter',
+    rfqSend: 'Anfragen senden', rfqCreateProject: 'Projekt erstellen', rfqNoIngredients: 'Mindestens eine Zutat hinzufügen',
+    rfqNoSuppliers: 'Mindestens einen Lieferanten auswählen', rfqProjectRequired: 'Projektname ist erforderlich',
+    rfqNewIngredient: 'Neue Zutat erstellen', rfqAddToDatabase: 'Wird zu Ihrer Datenbank hinzugefügt',
+    rfqMoqWarning: 'MOQ ist höher als angefordertes Volumen', rfqYourVolume: 'Ihr Volumen', rfqSupplierMoq: 'Lieferanten MOQ',
+    rfqSendViaEmail: 'Per E-Mail senden', rfqSendManually: 'Manuell senden', rfqCopyRequest: 'Anfrage kopieren',
+    rfqMarkAsSent: 'Als gesendet markieren', rfqMarkedAsSent: 'Als gesendet markiert',
+    rfqExcludedCount: 'ausgeschlossen', rfqAllExcluded: 'Alle Zutaten ausgeschlossen',
+    rfqAddAnotherIngredient: 'Weitere Zutat hinzufügen',
+    rfqSentViaEmail: 'Per E-Mail gesendet', rfqSentManually: 'Manuell gesendet', rfqSentViaCopy: 'In Zwischenablage kopiert',
+    editProduct: 'Produkt bearbeiten', saveProduct: 'Speichern',
+    emailTemplate: 'E-Mail-Vorlage', emailTemplateDesc: 'Passen Sie die Standard-E-Mail für RFQ-Anfragen an', emailSubjectTemplate: 'Betreff-Vorlage', emailBodyTemplate: 'Nachricht-Vorlage', templateVariables: 'Verfügbare Variablen', saveTemplate: 'Vorlage speichern', templateSaved: 'Vorlage gespeichert',
   }
 };
 
@@ -263,8 +341,8 @@ const requestsOverTime = [
   { month: 'Nov', requests: 24, approved: 18 }, { month: 'Dec', requests: 18, approved: 15 }, { month: 'Jan', requests: 28, approved: 20 },
 ];
 const suppliersByCountry = [
-  { name: 'Nederland', value: 12, color: '#008060' }, { name: 'Duitsland', value: 8, color: '#00a47c' },
-  { name: 'België', value: 5, color: '#5c6ac4' }, { name: 'Overig', value: 7, color: '#95bf47' },
+  { key: 'countryNetherlands', value: 12, color: '#008060' }, { key: 'countryGermany', value: 8, color: '#00a47c' },
+  { key: 'countryBelgium', value: 5, color: '#5c6ac4' }, { key: 'countryOther', value: 7, color: '#95bf47' },
 ];
 const categoryData = [
   { category: 'Proteïnen', count: 15 }, { category: 'Granen', count: 12 }, { category: 'Vezels', count: 8 }, { category: 'Vitamines', count: 6 }, { category: 'Mineralen', count: 4 },
@@ -272,11 +350,11 @@ const categoryData = [
 
 // Mock Data - Requests
 const initialRequests = [
-  { id: 1, project: 'Nieuwe Proteïne Reep Q1', supplierId: 1, supplier: 'BioNutri GmbH', ingredient: 'Erwtenproteïne Isolaat', price: 4.50, moqAmount: 500, moqUnit: 'KG', leadTimeAmount: 3, leadTimeUnit: 'weken', responseReceived: true, specReceived: true, sampleReceived: false, notes: 'Goede kwaliteit', status: 'pending', createdAt: '2026-01-10', archived: false },
-  { id: 2, project: 'Nieuwe Proteïne Reep Q1', supplierId: 2, supplier: 'NordicPro AS', ingredient: 'Erwtenproteïne Isolaat', price: 4.80, moqAmount: 250, moqUnit: 'KG', leadTimeAmount: 2, leadTimeUnit: 'weken', responseReceived: true, specReceived: true, sampleReceived: true, notes: 'Sample goedgekeurd', status: 'approved', createdAt: '2026-01-08', archived: false },
-  { id: 3, project: 'Nieuwe Proteïne Reep Q1', supplierId: 4, supplier: 'AsiaPro Ltd', ingredient: 'Erwtenproteïne Isolaat', price: 3.20, moqAmount: 1000, moqUnit: 'KG', leadTimeAmount: 6, leadTimeUnit: 'weken', responseReceived: true, specReceived: false, sampleReceived: false, notes: 'MOQ te hoog', status: 'rejected', createdAt: '2026-01-05', archived: false },
-  { id: 4, project: 'Vegan Shake Reformulatie', supplierId: 3, supplier: 'GreenLeaf Ingredients', ingredient: 'Biologische Haver', price: 1.80, moqAmount: 200, moqUnit: 'KG', leadTimeAmount: 1, leadTimeUnit: 'weken', responseReceived: true, specReceived: true, sampleReceived: true, notes: 'Prima optie', status: 'approved', createdAt: '2026-01-03', archived: false },
-  { id: 5, project: 'Vegan Shake Reformulatie', supplierId: 5, supplier: 'Dutch Oats BV', ingredient: 'Biologische Haver', price: null, moqAmount: null, moqUnit: 'KG', leadTimeAmount: null, leadTimeUnit: 'dagen', responseReceived: false, specReceived: false, sampleReceived: false, notes: 'Wachten op reactie', status: 'pending', createdAt: '2026-01-12', archived: false }
+  { id: 1, project: 'Nieuwe Proteïne Reep Q1', supplierId: 1, supplier: 'BioNutri GmbH', ingredient: 'Erwtenproteïne Isolaat', price: 4.50, moqAmount: 500, moqUnit: 'KG', leadTimeAmount: 3, leadTimeUnit: 'weken', bbd: '2027-06-15', responseReceived: true, specReceived: true, sampleReceived: false, notes: 'Goede kwaliteit', status: 'pending', createdAt: '2026-01-10', archived: false },
+  { id: 2, project: 'Nieuwe Proteïne Reep Q1', supplierId: 2, supplier: 'NordicPro AS', ingredient: 'Erwtenproteïne Isolaat', price: 4.80, moqAmount: 250, moqUnit: 'KG', leadTimeAmount: 2, leadTimeUnit: 'weken', bbd: '2027-08-20', responseReceived: true, specReceived: true, sampleReceived: true, notes: 'Sample goedgekeurd', status: 'approved', createdAt: '2026-01-08', archived: false },
+  { id: 3, project: 'Nieuwe Proteïne Reep Q1', supplierId: 4, supplier: 'AsiaPro Ltd', ingredient: 'Erwtenproteïne Isolaat', price: 3.20, moqAmount: 1000, moqUnit: 'KG', leadTimeAmount: 6, leadTimeUnit: 'weken', bbd: '2027-03-01', responseReceived: true, specReceived: false, sampleReceived: false, notes: 'MOQ te hoog', status: 'rejected', createdAt: '2026-01-05', archived: false },
+  { id: 4, project: 'Vegan Shake Reformulatie', supplierId: 3, supplier: 'GreenLeaf Ingredients', ingredient: 'Biologische Haver', price: 1.80, moqAmount: 200, moqUnit: 'KG', leadTimeAmount: 1, leadTimeUnit: 'weken', bbd: '2026-12-01', responseReceived: true, specReceived: true, sampleReceived: true, notes: 'Prima optie', status: 'approved', createdAt: '2026-01-03', archived: false },
+  { id: 5, project: 'Vegan Shake Reformulatie', supplierId: 5, supplier: 'Dutch Oats BV', ingredient: 'Biologische Haver', price: null, moqAmount: null, moqUnit: 'KG', leadTimeAmount: null, leadTimeUnit: 'dagen', bbd: null, responseReceived: false, specReceived: false, sampleReceived: false, notes: 'Wachten op reactie', status: 'pending', createdAt: '2026-01-12', archived: false }
 ];
 
 // Mock Data - Projects
@@ -364,127 +442,71 @@ const initialSuppliers = [
   ]}
 ];
 
-// Mock Data - Ingredients (NEW)
+// Mock Data - Ingredients (A-Z comprehensive list)
 const initialIngredients = [
-  {
-    id: 1,
-    name: 'Erwtenproteïne Isolaat 85%',
-    category: 'Proteïnen',
-    internalSku: 'PPI-001',
-    origins: ['EU'],
-    allergens: [],
-    packagingAmount: 25,
-    packagingVolumeUnit: 'KG',
-    packagingType: 'Zakken',
-    shelfLifeAmount: 24,
-    shelfLifeUnit: 'maanden',
-    storageConditions: ['cool', 'dry'],
-    cultivationType: 'conventioneel',
-    kosher: true,
-    halal: true,
-    suppliers: [
-      { supplierId: 1, supplierName: 'BioNutri GmbH', supplierSku: 'BN-PPI-85', price: 4.50, moq: '500 KG', leadTime: '3 weken', origin: 'Duitsland' },
-      { supplierId: 2, supplierName: 'NordicPro AS', supplierSku: 'NP-PP90', price: 4.80, moq: '250 KG', leadTime: '2 weken', origin: 'Noorwegen' },
-      { supplierId: 4, supplierName: 'AsiaPro Ltd', supplierSku: 'AP-PPI', price: 3.20, moq: '1000 KG', leadTime: '6 weken', origin: 'China' },
-    ]
-  },
-  {
-    id: 2,
-    name: 'Biologische Haver',
-    category: 'Granen',
-    internalSku: 'OAT-002',
-    origins: ['Nederland', 'Europa'],
-    allergens: ['Gluten'],
-    packagingAmount: 25,
-    packagingVolumeUnit: 'KG',
-    packagingType: 'Zakken',
-    shelfLifeAmount: 12,
-    shelfLifeUnit: 'maanden',
-    storageConditions: ['dry', 'roomTemp'],
-    cultivationType: 'biologisch',
-    kosher: false,
-    halal: true,
-    suppliers: [
-      { supplierId: 3, supplierName: 'GreenLeaf Ingredients', supplierSku: 'GL-BIO-HAV', price: 1.80, moq: '200 KG', leadTime: '1 week', origin: 'Nederland' },
-      { supplierId: 5, supplierName: 'Dutch Oats BV', supplierSku: 'DO-HAV-01', price: 1.75, moq: '100 KG', leadTime: '5 dagen', origin: 'Nederland' },
-    ]
-  },
-  {
-    id: 3,
-    name: 'Cacaopoeder',
-    category: 'Cacao',
-    internalSku: 'COC-003',
-    origins: ['Ghana', 'Afrika'],
-    allergens: [],
-    packagingAmount: 20,
-    packagingVolumeUnit: 'KG',
-    packagingType: 'Zakken',
-    shelfLifeAmount: 18,
-    shelfLifeUnit: 'maanden',
-    storageConditions: ['cool', 'dry', 'light'],
-    cultivationType: 'conventioneel',
-    kosher: true,
-    halal: true,
-    suppliers: []
-  },
-  {
-    id: 4,
-    name: 'Weiproteïne Concentraat',
-    category: 'Proteïnen',
-    internalSku: 'WPC-004',
-    origins: ['EU', 'Europa'],
-    allergens: ['Zuivel'],
-    packagingAmount: 20,
-    packagingVolumeUnit: 'KG',
-    packagingType: 'Zakken',
-    shelfLifeAmount: 24,
-    shelfLifeUnit: 'maanden',
-    storageConditions: ['cool', 'dry'],
-    cultivationType: 'conventioneel',
-    kosher: true,
-    halal: false,
-    suppliers: [
-      { supplierId: 1, supplierName: 'BioNutri GmbH', supplierSku: 'BN-WPC-80', price: 5.20, moq: '500 KG', leadTime: '2 weken', origin: 'Duitsland' },
-    ]
-  },
-  {
-    id: 5,
-    name: 'Chiazaden Biologisch',
-    category: 'Zaden',
-    internalSku: 'CHIA-005',
-    origins: ['Peru', 'Zuid-Amerika'],
-    allergens: [],
-    packagingAmount: 25,
-    packagingVolumeUnit: 'KG',
-    packagingType: 'Zakken',
-    shelfLifeAmount: 24,
-    shelfLifeUnit: 'maanden',
-    storageConditions: ['dry', 'roomTemp'],
-    cultivationType: 'biologisch',
-    kosher: false,
-    halal: true,
-    suppliers: [
-      { supplierId: 3, supplierName: 'GreenLeaf Ingredients', supplierSku: 'GL-CHIA', price: 3.40, moq: '100 KG', leadTime: '2 weken', origin: 'Peru' },
-    ]
-  },
-  {
-    id: 6,
-    name: 'Soja Lecithine',
-    category: 'Emulgatoren',
-    internalSku: 'LEC-006',
-    origins: ['Brazilië', 'Zuid-Amerika'],
-    allergens: ['Soja'],
-    packagingAmount: 190,
-    packagingVolumeUnit: 'KG',
-    packagingType: 'Drums',
-    shelfLifeAmount: 12,
-    shelfLifeUnit: 'maanden',
-    storageConditions: ['roomTemp', 'dry'],
-    cultivationType: 'conventioneel',
-    kosher: true,
-    halal: true,
-    suppliers: []
-  },
+  // A
+  { id: 1, name: 'Aardbeienpoeder', category: 'Fruit', internalSku: 'AARD-001', origins: ['Polen'], allergens: [], packagingAmount: 10, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 18, shelfLifeUnit: 'maanden', storageConditions: ['cool', 'dry'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 3, supplierName: 'GreenLeaf Ingredients', supplierSku: 'GL-AARD', price: 12.50, moq: '50 KG', leadTime: '2 weken', origin: 'Polen' }] },
+  { id: 2, name: 'Amandelmeel', category: 'Noten', internalSku: 'AMAN-002', origins: ['Spanje'], allergens: ['Noten'], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 12, shelfLifeUnit: 'maanden', storageConditions: ['cool', 'dry'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 1, supplierName: 'BioNutri GmbH', supplierSku: 'BN-ALM', price: 8.90, moq: '100 KG', leadTime: '2 weken', origin: 'Spanje' }] },
+  // B
+  { id: 3, name: 'Bananenpoeder', category: 'Fruit', internalSku: 'BAN-003', origins: ['Ecuador'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 24, shelfLifeUnit: 'maanden', storageConditions: ['dry', 'roomTemp'], cultivationType: 'biologisch', kosher: true, halal: true, suppliers: [{ supplierId: 4, supplierName: 'AsiaPro Ltd', supplierSku: 'AP-BAN', price: 4.20, moq: '500 KG', leadTime: '4 weken', origin: 'Ecuador' }] },
+  { id: 4, name: 'Biologische Haver', category: 'Granen', internalSku: 'HAV-004', origins: ['Nederland'], allergens: ['Gluten'], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 12, shelfLifeUnit: 'maanden', storageConditions: ['dry', 'roomTemp'], cultivationType: 'biologisch', kosher: false, halal: true, suppliers: [{ supplierId: 3, supplierName: 'GreenLeaf Ingredients', supplierSku: 'GL-HAV', price: 1.80, moq: '200 KG', leadTime: '1 week', origin: 'Nederland' }, { supplierId: 5, supplierName: 'Dutch Oats BV', supplierSku: 'DO-HAV', price: 1.75, moq: '100 KG', leadTime: '5 dagen', origin: 'Nederland' }] },
+  // C
+  { id: 5, name: 'Cacaopoeder', category: 'Cacao', internalSku: 'CAC-005', origins: ['Ghana'], allergens: [], packagingAmount: 20, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 18, shelfLifeUnit: 'maanden', storageConditions: ['cool', 'dry'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 1, supplierName: 'BioNutri GmbH', supplierSku: 'BN-CAC', price: 3.80, moq: '200 KG', leadTime: '3 weken', origin: 'Ghana' }] },
+  { id: 6, name: 'Chiazaden', category: 'Zaden', internalSku: 'CHIA-006', origins: ['Peru'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 24, shelfLifeUnit: 'maanden', storageConditions: ['dry', 'roomTemp'], cultivationType: 'biologisch', kosher: true, halal: true, suppliers: [{ supplierId: 3, supplierName: 'GreenLeaf Ingredients', supplierSku: 'GL-CHIA', price: 3.40, moq: '100 KG', leadTime: '2 weken', origin: 'Peru' }] },
+  // D
+  { id: 7, name: 'Dadelsiroop', category: 'Zoetstoffen', internalSku: 'DAD-007', origins: ['Tunesië'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Drums', shelfLifeAmount: 18, shelfLifeUnit: 'maanden', storageConditions: ['roomTemp'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 4, supplierName: 'AsiaPro Ltd', supplierSku: 'AP-DAD', price: 2.90, moq: '500 KG', leadTime: '5 weken', origin: 'Tunesië' }] },
+  // E
+  { id: 8, name: 'Erwtenproteïne Isolaat 85%', category: 'Proteïnen', internalSku: 'PPI-008', origins: ['EU'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 24, shelfLifeUnit: 'maanden', storageConditions: ['cool', 'dry'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 1, supplierName: 'BioNutri GmbH', supplierSku: 'BN-PPI', price: 4.50, moq: '500 KG', leadTime: '3 weken', origin: 'Duitsland' }, { supplierId: 2, supplierName: 'NordicPro AS', supplierSku: 'NP-PPI', price: 4.80, moq: '250 KG', leadTime: '2 weken', origin: 'Noorwegen' }, { supplierId: 4, supplierName: 'AsiaPro Ltd', supplierSku: 'AP-PPI', price: 3.20, moq: '1000 KG', leadTime: '6 weken', origin: 'China' }] },
+  // F
+  { id: 9, name: 'Frambozenpoeder', category: 'Fruit', internalSku: 'FRAM-009', origins: ['Servië'], allergens: [], packagingAmount: 10, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 18, shelfLifeUnit: 'maanden', storageConditions: ['cool', 'dry'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 3, supplierName: 'GreenLeaf Ingredients', supplierSku: 'GL-FRAM', price: 18.50, moq: '25 KG', leadTime: '2 weken', origin: 'Servië' }] },
+  // G
+  { id: 10, name: 'Gemberolie', category: 'Vetten & Oliën', internalSku: 'GEM-010', origins: ['China'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Drums', shelfLifeAmount: 24, shelfLifeUnit: 'maanden', storageConditions: ['cool'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 4, supplierName: 'AsiaPro Ltd', supplierSku: 'AP-GEM', price: 15.00, moq: '100 KG', leadTime: '4 weken', origin: 'China' }] },
+  { id: 11, name: 'Guarana Extract', category: 'Extracten', internalSku: 'GUA-011', origins: ['Brazilië'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 36, shelfLifeUnit: 'maanden', storageConditions: ['cool', 'dry'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 1, supplierName: 'BioNutri GmbH', supplierSku: 'BN-GUA', price: 22.00, moq: '50 KG', leadTime: '3 weken', origin: 'Brazilië' }] },
+  // H
+  { id: 12, name: 'Hennepeiwit', category: 'Proteïnen', internalSku: 'HEN-012', origins: ['Canada'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 18, shelfLifeUnit: 'maanden', storageConditions: ['cool', 'dry'], cultivationType: 'biologisch', kosher: true, halal: true, suppliers: [{ supplierId: 2, supplierName: 'NordicPro AS', supplierSku: 'NP-HEN', price: 6.80, moq: '200 KG', leadTime: '3 weken', origin: 'Canada' }] },
+  { id: 13, name: 'Honing', category: 'Zoetstoffen', internalSku: 'HON-013', origins: ['Argentinië'], allergens: [], packagingAmount: 300, packagingVolumeUnit: 'KG', packagingType: 'Drums', shelfLifeAmount: 24, shelfLifeUnit: 'maanden', storageConditions: ['roomTemp'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 3, supplierName: 'GreenLeaf Ingredients', supplierSku: 'GL-HON', price: 3.20, moq: '600 KG', leadTime: '4 weken', origin: 'Argentinië' }] },
+  // I
+  { id: 14, name: 'Inuline', category: 'Vezels', internalSku: 'INU-014', origins: ['België'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 24, shelfLifeUnit: 'maanden', storageConditions: ['dry', 'roomTemp'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 1, supplierName: 'BioNutri GmbH', supplierSku: 'BN-INU', price: 2.80, moq: '500 KG', leadTime: '2 weken', origin: 'België' }] },
+  // J
+  { id: 15, name: 'Johannesbroodpitmeel', category: 'Verdikkingsmiddelen', internalSku: 'JOH-015', origins: ['Spanje'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 24, shelfLifeUnit: 'maanden', storageConditions: ['dry', 'roomTemp'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 1, supplierName: 'BioNutri GmbH', supplierSku: 'BN-JOH', price: 8.50, moq: '100 KG', leadTime: '2 weken', origin: 'Spanje' }] },
+  // K
+  { id: 16, name: 'Kokosolie', category: 'Vetten & Oliën', internalSku: 'KOK-016', origins: ['Filipijnen'], allergens: [], packagingAmount: 190, packagingVolumeUnit: 'KG', packagingType: 'Drums', shelfLifeAmount: 24, shelfLifeUnit: 'maanden', storageConditions: ['roomTemp'], cultivationType: 'biologisch', kosher: true, halal: true, suppliers: [{ supplierId: 4, supplierName: 'AsiaPro Ltd', supplierSku: 'AP-KOK', price: 2.10, moq: '950 KG', leadTime: '5 weken', origin: 'Filipijnen' }] },
+  { id: 17, name: 'Kurkuma Extract', category: 'Extracten', internalSku: 'KUR-017', origins: ['India'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 36, shelfLifeUnit: 'maanden', storageConditions: ['cool', 'dry'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 4, supplierName: 'AsiaPro Ltd', supplierSku: 'AP-KUR', price: 18.00, moq: '50 KG', leadTime: '4 weken', origin: 'India' }] },
+  // L
+  { id: 18, name: 'Lecithine (Soja)', category: 'Emulgatoren', internalSku: 'LEC-018', origins: ['Brazilië'], allergens: ['Soja'], packagingAmount: 190, packagingVolumeUnit: 'KG', packagingType: 'Drums', shelfLifeAmount: 12, shelfLifeUnit: 'maanden', storageConditions: ['roomTemp', 'dry'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 1, supplierName: 'BioNutri GmbH', supplierSku: 'BN-LEC', price: 2.20, moq: '380 KG', leadTime: '3 weken', origin: 'Brazilië' }] },
+  { id: 19, name: 'Lijnzaad', category: 'Zaden', internalSku: 'LIJN-019', origins: ['Canada'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 12, shelfLifeUnit: 'maanden', storageConditions: ['cool', 'dry'], cultivationType: 'biologisch', kosher: true, halal: true, suppliers: [{ supplierId: 2, supplierName: 'NordicPro AS', supplierSku: 'NP-LIJN', price: 1.60, moq: '500 KG', leadTime: '3 weken', origin: 'Canada' }] },
+  // M
+  { id: 20, name: 'Magnesiumcitraat', category: 'Mineralen', internalSku: 'MAG-020', origins: ['China'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 36, shelfLifeUnit: 'maanden', storageConditions: ['dry', 'roomTemp'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 4, supplierName: 'AsiaPro Ltd', supplierSku: 'AP-MAG', price: 4.50, moq: '500 KG', leadTime: '5 weken', origin: 'China' }] },
+  { id: 21, name: 'MCT Olie', category: 'Vetten & Oliën', internalSku: 'MCT-021', origins: ['Maleisië'], allergens: [], packagingAmount: 190, packagingVolumeUnit: 'KG', packagingType: 'Drums', shelfLifeAmount: 24, shelfLifeUnit: 'maanden', storageConditions: ['roomTemp'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 4, supplierName: 'AsiaPro Ltd', supplierSku: 'AP-MCT', price: 3.80, moq: '950 KG', leadTime: '5 weken', origin: 'Maleisië' }] },
+  // N
+  { id: 22, name: 'Niacinamide (B3)', category: 'Vitamines', internalSku: 'NIA-022', origins: ['China'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 36, shelfLifeUnit: 'maanden', storageConditions: ['cool', 'dry'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 4, supplierName: 'AsiaPro Ltd', supplierSku: 'AP-NIA', price: 12.00, moq: '100 KG', leadTime: '4 weken', origin: 'China' }] },
+  // O
+  { id: 23, name: 'Omega-3 Visolie', category: 'Vetten & Oliën', internalSku: 'OME-023', origins: ['Noorwegen'], allergens: ['Vis'], packagingAmount: 190, packagingVolumeUnit: 'KG', packagingType: 'Drums', shelfLifeAmount: 18, shelfLifeUnit: 'maanden', storageConditions: ['cool'], cultivationType: 'conventioneel', kosher: false, halal: false, suppliers: [{ supplierId: 2, supplierName: 'NordicPro AS', supplierSku: 'NP-OME', price: 8.50, moq: '380 KG', leadTime: '2 weken', origin: 'Noorwegen' }] },
+  // P
+  { id: 24, name: 'Psylliumvezels', category: 'Vezels', internalSku: 'PSY-024', origins: ['India'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 36, shelfLifeUnit: 'maanden', storageConditions: ['dry', 'roomTemp'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 4, supplierName: 'AsiaPro Ltd', supplierSku: 'AP-PSY', price: 4.80, moq: '250 KG', leadTime: '4 weken', origin: 'India' }] },
+  // Q
+  { id: 25, name: 'Quinoa', category: 'Granen', internalSku: 'QUI-025', origins: ['Bolivia'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 24, shelfLifeUnit: 'maanden', storageConditions: ['dry', 'roomTemp'], cultivationType: 'biologisch', kosher: true, halal: true, suppliers: [{ supplierId: 3, supplierName: 'GreenLeaf Ingredients', supplierSku: 'GL-QUI', price: 3.60, moq: '200 KG', leadTime: '4 weken', origin: 'Bolivia' }] },
+  // R
+  { id: 26, name: 'Rijstproteïne', category: 'Proteïnen', internalSku: 'RIJ-026', origins: ['Thailand'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 24, shelfLifeUnit: 'maanden', storageConditions: ['cool', 'dry'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 4, supplierName: 'AsiaPro Ltd', supplierSku: 'AP-RIJ', price: 3.90, moq: '500 KG', leadTime: '5 weken', origin: 'Thailand' }] },
+  // S
+  { id: 27, name: 'Stevia Extract', category: 'Zoetstoffen', internalSku: 'STE-027', origins: ['China'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 36, shelfLifeUnit: 'maanden', storageConditions: ['dry', 'roomTemp'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 4, supplierName: 'AsiaPro Ltd', supplierSku: 'AP-STE', price: 85.00, moq: '25 KG', leadTime: '4 weken', origin: 'China' }] },
+  { id: 28, name: 'Spirulina', category: 'Algen', internalSku: 'SPI-028', origins: ['India'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 24, shelfLifeUnit: 'maanden', storageConditions: ['cool', 'dry'], cultivationType: 'biologisch', kosher: true, halal: true, suppliers: [{ supplierId: 4, supplierName: 'AsiaPro Ltd', supplierSku: 'AP-SPI', price: 14.00, moq: '100 KG', leadTime: '4 weken', origin: 'India' }] },
+  // T
+  { id: 29, name: 'Tapiocazetmeel', category: 'Zetmelen', internalSku: 'TAP-029', origins: ['Thailand'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 24, shelfLifeUnit: 'maanden', storageConditions: ['dry', 'roomTemp'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 4, supplierName: 'AsiaPro Ltd', supplierSku: 'AP-TAP', price: 0.95, moq: '1000 KG', leadTime: '5 weken', origin: 'Thailand' }] },
+  // U
+  { id: 30, name: 'Uiensap Concentraat', category: 'Groenten', internalSku: 'UIE-030', origins: ['Nederland'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Drums', shelfLifeAmount: 18, shelfLifeUnit: 'maanden', storageConditions: ['cool'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 5, supplierName: 'Dutch Oats BV', supplierSku: 'DO-UIE', price: 2.80, moq: '100 KG', leadTime: '1 week', origin: 'Nederland' }] },
+  // V
+  { id: 31, name: 'Vanille Extract', category: 'Extracten', internalSku: 'VAN-031', origins: ['Madagaskar'], allergens: [], packagingAmount: 5, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 24, shelfLifeUnit: 'maanden', storageConditions: ['cool', 'dry'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 1, supplierName: 'BioNutri GmbH', supplierSku: 'BN-VAN', price: 450.00, moq: '5 KG', leadTime: '3 weken', origin: 'Madagaskar' }] },
+  { id: 32, name: 'Vitamine C', category: 'Vitamines', internalSku: 'VITC-032', origins: ['China'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 36, shelfLifeUnit: 'maanden', storageConditions: ['cool', 'dry'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 4, supplierName: 'AsiaPro Ltd', supplierSku: 'AP-VITC', price: 5.50, moq: '100 KG', leadTime: '4 weken', origin: 'China' }] },
+  // W
+  { id: 33, name: 'Weiproteïne Concentraat 80%', category: 'Proteïnen', internalSku: 'WPC-033', origins: ['EU'], allergens: ['Zuivel'], packagingAmount: 20, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 24, shelfLifeUnit: 'maanden', storageConditions: ['cool', 'dry'], cultivationType: 'conventioneel', kosher: true, halal: false, suppliers: [{ supplierId: 1, supplierName: 'BioNutri GmbH', supplierSku: 'BN-WPC', price: 5.20, moq: '500 KG', leadTime: '2 weken', origin: 'Duitsland' }] },
+  // X
+  { id: 34, name: 'Xanthaangom', category: 'Verdikkingsmiddelen', internalSku: 'XAN-034', origins: ['China'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 36, shelfLifeUnit: 'maanden', storageConditions: ['dry', 'roomTemp'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 4, supplierName: 'AsiaPro Ltd', supplierSku: 'AP-XAN', price: 6.50, moq: '250 KG', leadTime: '4 weken', origin: 'China' }] },
+  // Y
+  { id: 35, name: 'Yoghurtpoeder', category: 'Zuivel', internalSku: 'YOG-035', origins: ['Duitsland'], allergens: ['Zuivel'], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 12, shelfLifeUnit: 'maanden', storageConditions: ['cool', 'dry'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 1, supplierName: 'BioNutri GmbH', supplierSku: 'BN-YOG', price: 6.80, moq: '200 KG', leadTime: '2 weken', origin: 'Duitsland' }] },
+  // Z
+  { id: 36, name: 'Zinkgluconaat', category: 'Mineralen', internalSku: 'ZIN-036', origins: ['China'], allergens: [], packagingAmount: 25, packagingVolumeUnit: 'KG', packagingType: 'Zakken', shelfLifeAmount: 36, shelfLifeUnit: 'maanden', storageConditions: ['dry', 'roomTemp'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 4, supplierName: 'AsiaPro Ltd', supplierSku: 'AP-ZIN', price: 8.00, moq: '100 KG', leadTime: '4 weken', origin: 'China' }] },
+  { id: 37, name: 'Zonnebloemolie', category: 'Vetten & Oliën', internalSku: 'ZON-037', origins: ['Oekraïne'], allergens: [], packagingAmount: 190, packagingVolumeUnit: 'KG', packagingType: 'Drums', shelfLifeAmount: 12, shelfLifeUnit: 'maanden', storageConditions: ['roomTemp'], cultivationType: 'conventioneel', kosher: true, halal: true, suppliers: [{ supplierId: 3, supplierName: 'GreenLeaf Ingredients', supplierSku: 'GL-ZON', price: 1.40, moq: '380 KG', leadTime: '3 weken', origin: 'Oekraïne' }] },
 ];
 
 const currentUser = { name: 'Jan de Vries', initials: 'JD' };
@@ -696,6 +718,24 @@ export default function NutradaApp() {
   
   // Settings state
   const [settingsTab, setSettingsTab] = useState('account');
+  const [emailTemplate, setEmailTemplate] = useState({
+    subject: 'RFQ: {projectName}',
+    body: `Beste {contactPerson},
+
+Graag ontvangen wij een offerte voor de volgende producten:
+
+{ingredientList}
+
+Graag ontvangen we informatie over:
+- Prijs per kg
+- MOQ
+- Levertijd
+- Specificaties
+
+{deadline}
+
+Met vriendelijke groet`
+  });
   const [companyData, setCompanyData] = useState(initialCompanyData);
   const [teamMembers, setTeamMembers] = useState(initialTeamMembers);
   const [rejectionReasons, setRejectionReasons] = useState(initialRejectionReasons);
@@ -727,12 +767,25 @@ export default function NutradaApp() {
   
   // Tutorial state
   const [showTutorial, setShowTutorial] = useState(false);
+  const [showWelcomeOverlay, setShowWelcomeOverlay] = useState(true);
+  
+  // RFQ Wizard state
+  const [rfqStep, setRfqStep] = useState(1);
+  const [rfqProject, setRfqProject] = useState({ name: '', deadline: '' });
+  const [rfqIngredients, setRfqIngredients] = useState([]);
+  const [rfqSelectedSuppliers, setRfqSelectedSuppliers] = useState({}); // { ingredientId: [supplierId, ...] }
+  const [rfqNewIngredientInput, setRfqNewIngredientInput] = useState('');
+  const [rfqShowIngredientDropdown, setRfqShowIngredientDropdown] = useState(false);
+  const [rfqCopiedEmail, setRfqCopiedEmail] = useState(null);
+  const [rfqExcludedIngredients, setRfqExcludedIngredients] = useState({}); // { supplierId: [ingredientId, ...] }
+  const [rfqSentMethods, setRfqSentMethods] = useState({}); // { supplierId: 'email' | 'manual' | 'copy' }
+  const [rfqShowWizard, setRfqShowWizard] = useState(false); // false = show overview, true = show wizard
   const [tutorialStep, setTutorialStep] = useState(0);
   
   const tutorialSteps = [
     { key: 'welcome', icon: '👋' },
     { key: 'dashboard', icon: Home, tab: 'dashboard' },
-    { key: 'requests', icon: FileText, tab: 'requests' },
+    { key: 'requests', icon: FileText, tab: 'rfq' },
     { key: 'suppliers', icon: Building2, tab: 'suppliers' },
     { key: 'ingredients', icon: Beaker, tab: 'ingredients' },
     { key: 'discovery', icon: Globe, tab: 'discovery' },
@@ -747,6 +800,7 @@ export default function NutradaApp() {
   const [selectedSupplier, setSelectedSupplier] = useState(null);
   const [supplierTab, setSupplierTab] = useState('description');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedRequest, setSelectedRequest] = useState(null);
   const [editingRequestData, setEditingRequestData] = useState(null);
   const [newRowProject, setNewRowProject] = useState(null);
@@ -786,6 +840,8 @@ export default function NutradaApp() {
   // Notes state
   const [newNote, setNewNote] = useState('');
   const [editingNote, setEditingNote] = useState(null);
+  const [editingProduct, setEditingProduct] = useState(null); // { supplierId, productId }
+  const [editingProductData, setEditingProductData] = useState(null); // { name, sku, price, moq, category }
   const [editingNoteText, setEditingNoteText] = useState('');
 
   // New request form
@@ -848,19 +904,19 @@ export default function NutradaApp() {
     
     const reqs = newRequest.selectedSuppliers.map(supplierId => {
       const sup = suppliers.find(s => s.id === supplierId);
-      return { id: Date.now() + Math.random(), project: newRequest.project, supplierId, supplier: sup.name, ingredient: newRequest.ingredient, price: newRequest.price ? parseFloat(newRequest.price) : null, moqAmount: newRequest.moqAmount ? parseInt(newRequest.moqAmount) : null, moqUnit: newRequest.moqUnit, leadTimeAmount: newRequest.leadTimeAmount ? parseInt(newRequest.leadTimeAmount) : null, leadTimeUnit: newRequest.leadTimeUnit, responseReceived: false, specReceived: false, sampleReceived: false, notes: newRequest.notes, status: 'pending', createdAt: new Date().toISOString().split('T')[0], archived: false };
+      return { id: Date.now() + Math.random(), project: newRequest.project, supplierId, supplier: sup.name, ingredient: newRequest.ingredient, price: newRequest.price ? parseFloat(newRequest.price) : null, moqAmount: newRequest.moqAmount ? parseInt(newRequest.moqAmount) : null, moqUnit: newRequest.moqUnit, leadTimeAmount: newRequest.leadTimeAmount ? parseInt(newRequest.leadTimeAmount) : null, leadTimeUnit: newRequest.leadTimeUnit, bbd: null, responseReceived: false, specReceived: false, sampleReceived: false, notes: newRequest.notes, status: 'pending', createdAt: new Date().toISOString().split('T')[0], archived: false };
     });
     setRequests(prev => [...prev, ...reqs]);
     setNewRequest({ project: '', selectedSuppliers: [], ingredient: '', price: '', moqAmount: '', moqUnit: 'KG', leadTimeAmount: '', leadTimeUnit: 'weken', notes: '', startDate: new Date().toISOString().split('T')[0], endDate: '' });
     setIngredientSearchQuery('');
-    setActiveTab('requests');
+    setActiveTab('rfq');
   };
 
-  const handleStartNewRow = (project) => { setNewRowProject(project); setNewRowData({ supplierId: null, ingredient: '', price: '', moqAmount: '', moqUnit: 'KG', leadTimeAmount: '', leadTimeUnit: 'weken' }); };
+  const handleStartNewRow = (project) => { setNewRowProject(project); setNewRowData({ supplierId: null, ingredient: '', price: '', moqAmount: '', moqUnit: 'KG', leadTimeAmount: '', leadTimeUnit: 'weken', bbd: null }); };
   const handleSaveNewRow = () => {
     if (!newRowData.supplierId || !newRowData.ingredient) return;
     const sup = suppliers.find(s => s.id === newRowData.supplierId);
-    setRequests(prev => [...prev, { id: Date.now(), project: newRowProject, supplierId: newRowData.supplierId, supplier: sup.name, ingredient: newRowData.ingredient, price: newRowData.price ? parseFloat(newRowData.price) : null, moqAmount: newRowData.moqAmount ? parseInt(newRowData.moqAmount) : null, moqUnit: newRowData.moqUnit, leadTimeAmount: newRowData.leadTimeAmount ? parseInt(newRowData.leadTimeAmount) : null, leadTimeUnit: newRowData.leadTimeUnit, responseReceived: false, specReceived: false, sampleReceived: false, notes: '', status: 'pending', createdAt: new Date().toISOString().split('T')[0], archived: false }]);
+    setRequests(prev => [...prev, { id: Date.now(), project: newRowProject, supplierId: newRowData.supplierId, supplier: sup.name, ingredient: newRowData.ingredient, price: newRowData.price ? parseFloat(newRowData.price) : null, moqAmount: newRowData.moqAmount ? parseInt(newRowData.moqAmount) : null, moqUnit: newRowData.moqUnit, leadTimeAmount: newRowData.leadTimeAmount ? parseInt(newRowData.leadTimeAmount) : null, leadTimeUnit: newRowData.leadTimeUnit, bbd: newRowData.bbd || null, responseReceived: false, specReceived: false, sampleReceived: false, notes: '', status: 'pending', createdAt: new Date().toISOString().split('T')[0], archived: false }]);
     setNewRowProject(null); setNewRowData(null);
   };
 
@@ -885,6 +941,37 @@ export default function NutradaApp() {
     setSuppliers(prev => prev.map(s => s.id === supplierId ? { ...s, notes: s.notes.map(n => n.id === noteId ? { ...n, text: editingNoteText, timestamp: ts } : n) } : s));
     setSelectedSupplier(prev => ({ ...prev, notes: prev.notes.map(n => n.id === noteId ? { ...n, text: editingNoteText, timestamp: ts } : n) }));
     setEditingNote(null); setEditingNoteText('');
+  };
+
+  const handleSaveEditProduct = () => {
+    if (!editingProduct || !editingProductData) return;
+    const { supplierId, productId } = editingProduct;
+    setSuppliers(prev => prev.map(s => s.id === supplierId ? { 
+      ...s, 
+      products: s.products.map(p => p.id === productId ? { 
+        ...p, 
+        name: editingProductData.name,
+        sku: editingProductData.sku,
+        price: editingProductData.price ? parseFloat(editingProductData.price) : null,
+        moq: editingProductData.moq,
+        category: editingProductData.category
+      } : p) 
+    } : s));
+    if (selectedSupplier && selectedSupplier.id === supplierId) {
+      setSelectedSupplier(prev => ({
+        ...prev,
+        products: prev.products.map(p => p.id === productId ? {
+          ...p,
+          name: editingProductData.name,
+          sku: editingProductData.sku,
+          price: editingProductData.price ? parseFloat(editingProductData.price) : null,
+          moq: editingProductData.moq,
+          category: editingProductData.category
+        } : p)
+      }));
+    }
+    setEditingProduct(null);
+    setEditingProductData(null);
   };
 
   // Ingredient handlers
@@ -1130,7 +1217,7 @@ export default function NutradaApp() {
 
   const navItems = [
     { id: 'dashboard', icon: Home, label: t.dashboard },
-    { id: 'requests', icon: FileText, label: t.requests },
+    { id: 'rfq', icon: FileText, label: t.requests },
     { id: 'tasks', icon: CheckSquare, label: t.tasks },
     { id: 'ingredients', icon: Beaker, label: t.ingredients },
     { id: 'suppliers', icon: Building2, label: t.suppliers },
@@ -1140,26 +1227,50 @@ export default function NutradaApp() {
 
   return (
     <div className="min-h-screen bg-gray-50 flex">
-      {/* Sidebar */}
+      {/* Sidebar - Always visible */}
       <aside className={`fixed left-0 top-0 h-full bg-gray-900 text-white flex flex-col transition-all duration-300 z-50 ${sidebarCollapsed ? 'w-16' : 'w-56'}`}>
         <div className={`h-14 flex items-center border-b border-gray-800 ${sidebarCollapsed ? 'justify-center px-2' : 'px-4'}`}>
-          {sidebarCollapsed ? <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center font-bold text-sm">N</div> : <div className="flex items-center gap-2"><div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center font-bold text-sm">N</div><span className="font-semibold text-lg">Nutrada</span></div>}
+          {sidebarCollapsed ? (
+            <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center font-bold text-sm">N</div>
+          ) : (
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center font-bold text-sm">N</div>
+              <span className="font-semibold text-lg">Nutrada</span>
+            </div>
+          )}
         </div>
         <nav className="flex-1 py-4">
           <ul className="space-y-1 px-2">
             {navItems.map(item => (
-              <li key={item.id}><button onClick={() => { setActiveTab(item.id); setSelectedSupplier(null); setSelectedIngredient(null); }} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors ${activeTab === item.id ? 'bg-gray-800 text-white' : 'text-gray-400 hover:text-white hover:bg-gray-800/50'} ${sidebarCollapsed ? 'justify-center' : ''}`} title={sidebarCollapsed ? item.label : ''}><item.icon size={20} />{!sidebarCollapsed && <span className="text-sm font-medium">{item.label}</span>}</button></li>
+              <li key={item.id}>
+                <button 
+                  onClick={() => { setActiveTab(item.id); setSelectedSupplier(null); setSelectedIngredient(null); }} 
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors ${activeTab === item.id ? 'bg-gray-800 text-white' : 'text-gray-400 hover:text-white hover:bg-gray-800/50'} ${sidebarCollapsed ? 'justify-center' : ''}`} 
+                  title={sidebarCollapsed ? item.label : ''}
+                >
+                  <item.icon size={20} />
+                  {!sidebarCollapsed && <span className="text-sm font-medium">{item.label}</span>}
+                </button>
+              </li>
             ))}
           </ul>
         </nav>
-        <div className="border-t border-gray-800 p-2"><button onClick={() => setSidebarCollapsed(!sidebarCollapsed)} className="w-full flex items-center justify-center gap-2 px-3 py-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg">{sidebarCollapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}{!sidebarCollapsed && <span className="text-sm">{t.collapse}</span>}</button></div>
+        <div className="border-t border-gray-800 p-2">
+          <button onClick={() => setSidebarCollapsed(!sidebarCollapsed)} className={`w-full flex items-center gap-2 px-3 py-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg ${sidebarCollapsed ? 'justify-center' : ''}`}>
+            {sidebarCollapsed ? <ChevronRight size={18} /> : <><ChevronLeft size={18} /><span className="text-sm">{t.collapse}</span></>}
+          </button>
+        </div>
       </aside>
 
-      {/* Main */}
+      {/* Main Content */}
       <main className={`flex-1 transition-all duration-300 ${sidebarCollapsed ? 'ml-16' : 'ml-56'}`}>
         {/* Header */}
         <header className="sticky top-0 z-30 h-14 bg-white border-b border-gray-200 flex items-center justify-between px-6">
-          <div className="relative"><Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" /><input type="text" placeholder={t.search} className="w-80 pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500" /></div>
+          <div className="relative">
+            <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <input type="text" placeholder={t.search} className="w-80 pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500" />
+          </div>
+          
           <div className="flex items-center gap-3">
             <div className="relative">
               <button onClick={() => setShowLanguageMenu(!showLanguageMenu)} className="flex items-center gap-1.5 px-3 py-1.5 text-gray-600 hover:bg-gray-100 rounded-lg text-sm font-medium">
@@ -1225,15 +1336,15 @@ export default function NutradaApp() {
                 <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
                   <h3 className="text-sm font-medium text-gray-500 mb-4">{t.quickActions}</h3>
                   <div className="space-y-2">
-                    <button onClick={() => setActiveTab('new-request')} className="w-full flex items-center gap-2 px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg text-sm text-gray-700 transition-colors">
+                    <button onClick={() => { setActiveTab('rfq'); setRfqShowWizard(true); setRfqStep(1); }} className="w-full flex items-center gap-2 px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg text-sm text-gray-700 transition-colors">
                       <Plus size={16} className="text-gray-400" />
                       {t.newRequest}
                     </button>
-                    <button onClick={() => setShowAddSupplierModal(true)} className="w-full flex items-center gap-2 px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg text-sm text-gray-700 transition-colors">
+                    <button onClick={() => setShowNewSupplierModal(true)} className="w-full flex items-center gap-2 px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg text-sm text-gray-700 transition-colors">
                       <Plus size={16} className="text-gray-400" />
                       {t.addNewSupplier}
                     </button>
-                    <button onClick={() => setShowAddIngredientModal(true)} className="w-full flex items-center gap-2 px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg text-sm text-gray-700 transition-colors">
+                    <button onClick={() => setShowNewIngredientModal(true)} className="w-full flex items-center gap-2 px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg text-sm text-gray-700 transition-colors">
                       <Plus size={16} className="text-gray-400" />
                       {t.addNewIngredient}
                     </button>
@@ -1248,7 +1359,7 @@ export default function NutradaApp() {
                 <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
                   <div className="px-5 py-3 border-b border-gray-100 flex justify-between items-center">
                     <h3 className="text-sm font-medium text-gray-500">{t.projects}</h3>
-                    <button onClick={() => setActiveTab('requests')} className="text-xs text-green-600 hover:text-green-700 font-medium">{t.viewAll}</button>
+                    <button onClick={() => setActiveTab('rfq')} className="text-xs text-green-600 hover:text-green-700 font-medium">{t.viewAll}</button>
                   </div>
                   <div className="divide-y divide-gray-100">
                     {projects.filter(p => !p.archived).slice(0, 3).map(project => {
@@ -1283,7 +1394,7 @@ export default function NutradaApp() {
                     ))}
                   </div>
                   <div className="px-4 py-2.5 bg-gray-50 border-t border-gray-100">
-                    <button onClick={() => setActiveTab('requests')} className="text-xs text-green-600 hover:text-green-700 font-medium">{t.viewAll} →</button>
+                    <button onClick={() => setActiveTab('rfq')} className="text-xs text-green-600 hover:text-green-700 font-medium">{t.viewAll} →</button>
                   </div>
                 </div>
               </div>
@@ -1330,7 +1441,7 @@ export default function NutradaApp() {
                 <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
                   <h3 className="font-semibold text-gray-900 mb-1">{t.suppliersByCountry}</h3><p className="text-sm text-gray-500 mb-4">{t.distribution}</p>
                   <ResponsiveContainer width="100%" height={140}><RechartsPie><Pie data={suppliersByCountry} cx="50%" cy="50%" innerRadius={40} outerRadius={55} paddingAngle={3} dataKey="value">{suppliersByCountry.map((entry, i) => <Cell key={i} fill={entry.color} />)}</Pie><Tooltip /></RechartsPie></ResponsiveContainer>
-                  <div className="flex flex-wrap gap-3 mt-2 justify-center">{suppliersByCountry.map((item, i) => <div key={i} className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }}></div><span className="text-xs text-gray-600">{item.name}</span></div>)}</div>
+                  <div className="flex flex-wrap gap-3 mt-2 justify-center">{suppliersByCountry.map((item, i) => <div key={i} className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }}></div><span className="text-xs text-gray-600">{t[item.key]}</span></div>)}</div>
                 </div>
               </div>
 
@@ -1387,89 +1498,724 @@ export default function NutradaApp() {
 
                 {/* Recent Requests */}
                 <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-                  <div className="px-5 py-4 border-b border-gray-100 flex justify-between"><h3 className="font-semibold text-gray-900">{t.recentRequests}</h3><button onClick={() => setActiveTab('requests')} className="text-sm text-green-600 hover:text-green-700 font-medium">{t.viewAll}</button></div>
+                  <div className="px-5 py-4 border-b border-gray-100 flex justify-between"><h3 className="font-semibold text-gray-900">{t.recentRequests}</h3><button onClick={() => setActiveTab('rfq')} className="text-sm text-green-600 hover:text-green-700 font-medium">{t.viewAll}</button></div>
                   <div className="divide-y divide-gray-100">{requests.filter(r => !r.archived).slice(0, 3).map(req => <div key={req.id} className="px-5 py-3 flex items-center justify-between hover:bg-gray-50"><div className="flex items-center gap-3"><div className="w-9 h-9 bg-gray-100 rounded-lg flex items-center justify-center"><Package size={16} className="text-gray-500" /></div><div><p className="text-sm font-medium text-gray-900">{req.ingredient}</p><p className="text-xs text-gray-500">{req.supplier}</p></div></div><StatusBadge status={req.status} t={t} /></div>)}</div>
                 </div>
               </div>
             </div>
           )}
 
-          {/* Requests */}
-          {activeTab === 'requests' && !selectedSupplier && !selectedIngredient && (
+          {/* RFQ Tab */}
+          {activeTab === 'rfq' && !selectedSupplier && !selectedIngredient && (
             <div className="space-y-6">
-              <div className="flex items-center justify-between"><div><h1 className="text-2xl font-semibold text-gray-900">{t.requests}</h1><p className="text-gray-500 mt-1">{t.manageRequests}</p></div><button onClick={() => setActiveTab('new-request')} className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 shadow-sm"><Plus size={18} />{t.newRequest}</button></div>
-              <div className="flex items-center gap-3">
-                <div className="flex-1 relative"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" /><input type="text" placeholder={t.searchPlaceholder} value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full pl-9 pr-4 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500" /></div>
-                <button onClick={() => setShowArchived(!showArchived)} className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium ${showArchived ? 'bg-gray-200 text-gray-700' : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'}`}><Archive size={16} />{showArchived ? t.showActive : t.archive}</button>
-              </div>
-              <div className="space-y-4">
-                {Object.entries(groupedRequests).map(([projectName, reqs]) => {
-                  const project = getProject(projectName);
-                  const daysUntil = project ? getDaysUntilDue(project.endDate) : null;
-                  return (
-                  <div key={projectName} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div className="px-5 py-3 flex items-center justify-between bg-gray-50 border-b border-gray-100">
-                      <div className="flex items-center gap-4">
-                        <button onClick={() => toggleProject(projectName)} className="flex items-center gap-2">{expandedProjects.includes(projectName) ? <ChevronDown size={18} className="text-gray-400" /> : <ChevronRight size={18} className="text-gray-400" />}<h3 className="font-medium text-gray-900">{projectName}</h3><span className="px-2 py-0.5 bg-gray-200 text-gray-600 text-xs font-medium rounded-full">{reqs.length}</span></button>
-                        {project && (
-                          <div className="flex items-center gap-3 text-xs text-gray-500">
-                            <span className="flex items-center gap-1"><Calendar size={12} />{formatDate(project.startDate)}</span>
-                            {project.endDate && (
-                              <>
-                                <span>→</span>
-                                <span className={`flex items-center gap-1 px-2 py-0.5 rounded ${daysUntil !== null && daysUntil < 0 ? 'bg-red-100 text-red-700' : daysUntil !== null && daysUntil <= 7 ? 'bg-orange-100 text-orange-700' : 'bg-green-100 text-green-700'}`}>
-                                  <Calendar size={12} />{formatDate(project.endDate)}
-                                  {daysUntil !== null && daysUntil < 0 && <span className="ml-1">({t.overdue})</span>}
-                                </span>
-                              </>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <button onClick={() => { setEditingProject(projectName); setEditedProjectData(project || { name: projectName, startDate: new Date().toISOString().split('T')[0], endDate: '' }); }} className="p-1.5 hover:bg-gray-200 rounded-lg" title={t.editProject}><Edit2 size={14} className="text-gray-400" /></button>
-                        <button onClick={() => handleArchiveProject(projectName)} className="p-1.5 hover:bg-gray-200 rounded-lg" title={t.archiveProject}><Archive size={14} className="text-gray-400" /></button>
-                        <button onClick={() => handleStartNewRow(projectName)} className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-green-600 hover:bg-green-50 rounded-lg font-medium"><Plus size={16} />{t.addSupplier}</button>
-                      </div>
+              {/* RFQ Overview (Requests list) */}
+              {!rfqShowWizard && (
+                <>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h1 className="text-2xl font-semibold text-gray-900">{t.requests}</h1>
+                      <p className="text-gray-500 mt-1">{t.manageRequests}</p>
                     </div>
-                    {expandedProjects.includes(projectName) && (
-                      <div className="overflow-x-auto">
-                        <table className="w-full">
-                          <thead className="bg-gray-50/50 border-b border-gray-100"><tr className="text-left text-xs font-medium text-gray-500 uppercase"><th className="px-5 py-3">{t.supplier}</th><th className="px-5 py-3">{t.ingredient}</th><th className="px-5 py-3">{t.pricePerKg}</th><th className="px-5 py-3">{t.moq}</th><th className="px-5 py-3">{t.leadTime}</th><th className="px-5 py-3">{t.progress}</th><th className="px-5 py-3">{t.status}</th><th className="px-5 py-3"></th></tr></thead>
-                          <tbody className="divide-y divide-gray-100">
-                            {reqs.map(req => (
-                              <tr key={req.id} className="hover:bg-gray-50 cursor-pointer" onClick={() => openRequestDetail(req)}>
-                                <td className="px-5 py-3"><button onClick={(e) => { e.stopPropagation(); setSelectedSupplier(suppliers.find(s => s.id === req.supplierId)); setSupplierTab('description'); }} className="text-sm font-medium text-gray-900 hover:text-green-600">{req.supplier}</button></td>
-                                <td className="px-5 py-3 text-sm text-gray-600">{req.ingredient}</td>
-                                <td className="px-5 py-3 text-sm text-gray-600 font-mono">{formatPrice(req.price)}</td>
-                                <td className="px-5 py-3 text-sm text-gray-600">{req.moqAmount ? `${req.moqAmount} ${req.moqUnit}` : '-'}</td>
-                                <td className="px-5 py-3 text-sm text-gray-600">{formatLeadTime(req.leadTimeAmount, req.leadTimeUnit, t)}</td>
-                                <td className="px-5 py-3" onClick={(e) => e.stopPropagation()}><div className="flex gap-3"><button onClick={() => toggleRequestField(req.id, 'responseReceived')}><CheckIndicator checked={req.responseReceived} label={t.response} /></button><button onClick={() => toggleRequestField(req.id, 'specReceived')}><CheckIndicator checked={req.specReceived} label={t.spec} /></button><button onClick={() => toggleRequestField(req.id, 'sampleReceived')}><CheckIndicator checked={req.sampleReceived} label={t.sample} /></button></div></td>
-                                <td className="px-5 py-3" onClick={(e) => e.stopPropagation()}><StatusDropdown status={req.status} onChange={(s) => updateRequestStatus(req.id, s)} t={t} /></td>
-                                <td className="px-5 py-3" onClick={(e) => e.stopPropagation()}><div className="flex items-center gap-0.5"><button onClick={() => openRequestDetail(req)} className="p-1.5 hover:bg-gray-100 rounded-lg" title={t.editRequest}><Edit2 size={16} className="text-gray-400" /></button><button onClick={() => archiveRequest(req.id)} className="p-1.5 hover:bg-gray-100 rounded-lg"><Archive size={16} className="text-gray-400" /></button><button onClick={() => deleteRequest(req.id)} className="p-1.5 hover:bg-red-50 rounded-lg"><Trash2 size={16} className="text-gray-400" /></button></div></td>
-                              </tr>
-                            ))}
-                            {newRowProject === projectName && newRowData && (
-                              <tr className="bg-green-50/50">
-                                <td className="px-5 py-2"><SingleSupplierDropdown options={suppliers} selected={newRowData.supplierId} onChange={(id) => setNewRowData({ ...newRowData, supplierId: id })} placeholder={t.supplier} excludeIds={getProjectSupplierIds(projectName)} /></td>
-                                <td className="px-5 py-2"><input type="text" value={newRowData.ingredient} onChange={(e) => setNewRowData({ ...newRowData, ingredient: e.target.value })} placeholder={t.ingredient} className="w-full px-2 py-1.5 border border-gray-300 rounded text-sm" /></td>
-                                <td className="px-5 py-2"><div className="relative"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 text-xs">€</span><input type="number" step="0.01" value={newRowData.price} onChange={(e) => setNewRowData({ ...newRowData, price: e.target.value })} className="w-20 pl-5 pr-2 py-1.5 border border-gray-300 rounded text-sm" /></div></td>
-                                <td className="px-5 py-2"><div className="flex gap-1"><input type="number" value={newRowData.moqAmount} onChange={(e) => setNewRowData({ ...newRowData, moqAmount: e.target.value })} className="w-16 px-2 py-1.5 border border-gray-300 rounded text-sm" /><select value={newRowData.moqUnit} onChange={(e) => setNewRowData({ ...newRowData, moqUnit: e.target.value })} className="px-1 py-1.5 border border-gray-300 rounded text-sm"><option>KG</option><option>L</option><option>LBS</option></select></div></td>
-                                <td className="px-5 py-2"><div className="flex gap-1"><input type="number" value={newRowData.leadTimeAmount} onChange={(e) => setNewRowData({ ...newRowData, leadTimeAmount: e.target.value })} className="w-12 px-2 py-1.5 border border-gray-300 rounded text-sm" /><select value={newRowData.leadTimeUnit} onChange={(e) => setNewRowData({ ...newRowData, leadTimeUnit: e.target.value })} className="px-1 py-1.5 border border-gray-300 rounded text-sm"><option value="dagen">{t.days}</option><option value="weken">{t.weeks}</option><option value="maanden">{t.months}</option></select></div></td>
-                                <td className="px-5 py-2"></td><td className="px-5 py-2"></td>
-                                <td className="px-5 py-2"><div className="flex gap-1"><button onClick={handleSaveNewRow} className="p-1.5 bg-green-600 text-white rounded hover:bg-green-700"><Check size={14} /></button><button onClick={() => { setNewRowProject(null); setNewRowData(null); }} className="p-1.5 bg-gray-200 text-gray-600 rounded hover:bg-gray-300"><X size={14} /></button></div></td>
-                              </tr>
-                            )}
-                          </tbody>
-                        </table>
+                    <button 
+                      onClick={() => { setRfqShowWizard(true); setRfqStep(1); }} 
+                      className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 shadow-sm"
+                    >
+                      <Plus size={18} />{t.newRequest}
+                    </button>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="flex-1 relative">
+                      <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                      <input type="text" placeholder={t.searchPlaceholder} value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full pl-9 pr-4 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500" />
+                    </div>
+                    <button onClick={() => setShowArchived(!showArchived)} className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium ${showArchived ? 'bg-gray-200 text-gray-700' : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
+                      <Archive size={16} />{showArchived ? t.showActive : t.archive}
+                    </button>
+                  </div>
+                  <div className="space-y-4">
+                    {Object.entries(groupedRequests).map(([projectName, reqs]) => {
+                      const project = getProject(projectName);
+                      const daysUntil = project ? getDaysUntilDue(project.endDate) : null;
+                      return (
+                        <div key={projectName} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                          <div className="px-5 py-3 flex items-center justify-between bg-gray-50 border-b border-gray-100">
+                            <div className="flex items-center gap-4">
+                              <button onClick={() => toggleProject(projectName)} className="flex items-center gap-2">
+                                {expandedProjects.includes(projectName) ? <ChevronDown size={18} className="text-gray-400" /> : <ChevronRight size={18} className="text-gray-400" />}
+                                <h3 className="font-medium text-gray-900">{projectName}</h3>
+                                <span className="px-2 py-0.5 bg-gray-200 text-gray-600 text-xs font-medium rounded-full">{reqs.length}</span>
+                              </button>
+                              {project && (
+                                <div className="flex items-center gap-3 text-xs text-gray-500">
+                                  <span className="flex items-center gap-1"><Calendar size={12} />{formatDate(project.startDate)}</span>
+                                  {project.endDate && (
+                                    <>
+                                      <span>→</span>
+                                      <span className={`flex items-center gap-1 px-2 py-0.5 rounded ${daysUntil !== null && daysUntil < 0 ? 'bg-red-100 text-red-700' : daysUntil !== null && daysUntil <= 7 ? 'bg-orange-100 text-orange-700' : 'bg-green-100 text-green-700'}`}>
+                                        <Calendar size={12} />{formatDate(project.endDate)}
+                                        {daysUntil !== null && daysUntil < 0 && <span className="ml-1">({t.overdue})</span>}
+                                      </span>
+                                    </>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <button onClick={() => { setEditingProject(projectName); setEditedProjectData(project || { name: projectName, startDate: new Date().toISOString().split('T')[0], endDate: '' }); }} className="p-1.5 hover:bg-gray-200 rounded-lg" title={t.editProject}><Edit2 size={14} className="text-gray-400" /></button>
+                              <button onClick={() => handleArchiveProject(projectName)} className="p-1.5 hover:bg-gray-200 rounded-lg" title={t.archiveProject}><Archive size={14} className="text-gray-400" /></button>
+                              <button onClick={() => handleStartNewRow(projectName)} className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-green-600 hover:bg-green-50 rounded-lg font-medium"><Plus size={16} />{t.addSupplier}</button>
+                            </div>
+                          </div>
+                          {expandedProjects.includes(projectName) && (
+                            <div className="overflow-x-auto">
+                              <table className="w-full">
+                                <thead className="bg-gray-50/50 border-b border-gray-100">
+                                  <tr className="text-left text-xs font-medium text-gray-500 uppercase">
+                                    <th className="px-5 py-3">{t.supplier}</th>
+                                    <th className="px-5 py-3">{t.ingredient}</th>
+                                    <th className="px-5 py-3">{t.pricePerKg}</th>
+                                    <th className="px-5 py-3">{t.moq}</th>
+                                    <th className="px-5 py-3">{t.leadTime}</th>
+                                    <th className="px-5 py-3">{t.bbd}</th>
+                                    <th className="px-5 py-3">{t.progress}</th>
+                                    <th className="px-5 py-3">{t.status}</th>
+                                    <th className="px-5 py-3"></th>
+                                  </tr>
+                                </thead>
+                                <tbody className="divide-y divide-gray-100">
+                                  {reqs.map(req => (
+                                    <tr key={req.id} className="hover:bg-gray-50 cursor-pointer" onClick={() => openRequestDetail(req)}>
+                                      <td className="px-5 py-3">
+                                        <div className="flex items-center gap-2">
+                                          <button onClick={(e) => { e.stopPropagation(); setSelectedSupplier(suppliers.find(s => s.id === req.supplierId)); setSupplierTab('description'); }} className="text-sm font-medium text-gray-900 hover:text-green-600">{req.supplier}</button>
+                                          {req.sentMethod && (
+                                            <span className="group relative">
+                                              {req.sentMethod === 'email' && <Mail size={14} className="text-blue-500" />}
+                                              {req.sentMethod === 'manual' && <CheckSquare size={14} className="text-green-500" />}
+                                              {req.sentMethod === 'copy' && <Clipboard size={14} className="text-purple-500" />}
+                                              <span className="absolute left-1/2 -translate-x-1/2 bottom-full mb-1 px-2 py-1 text-xs text-white bg-gray-800 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
+                                                {req.sentMethod === 'email' && t.rfqSentViaEmail}
+                                                {req.sentMethod === 'manual' && t.rfqSentManually}
+                                                {req.sentMethod === 'copy' && t.rfqSentViaCopy}
+                                              </span>
+                                            </span>
+                                          )}
+                                        </div>
+                                      </td>
+                                      <td className="px-5 py-3 text-sm text-gray-600">{req.ingredient}</td>
+                                      <td className="px-5 py-3 text-sm text-gray-600 font-mono">{formatPrice(req.price)}</td>
+                                      <td className="px-5 py-3 text-sm text-gray-600">{req.moqAmount ? `${req.moqAmount} ${req.moqUnit}` : '-'}</td>
+                                      <td className="px-5 py-3 text-sm text-gray-600">{formatLeadTime(req.leadTimeAmount, req.leadTimeUnit, t)}</td>
+                                      <td className="px-5 py-3" onClick={(e) => e.stopPropagation()}><input type="date" value={req.bbd || ''} onChange={(e) => setRequests(prev => prev.map(r => r.id === req.id ? { ...r, bbd: e.target.value || null } : r))} className="px-2 py-1 border border-gray-200 rounded text-sm text-gray-600" /></td>
+                                      <td className="px-5 py-3" onClick={(e) => e.stopPropagation()}><div className="flex gap-3"><button onClick={() => toggleRequestField(req.id, 'responseReceived')}><CheckIndicator checked={req.responseReceived} label={t.response} /></button><button onClick={() => toggleRequestField(req.id, 'specReceived')}><CheckIndicator checked={req.specReceived} label={t.spec} /></button><button onClick={() => toggleRequestField(req.id, 'sampleReceived')}><CheckIndicator checked={req.sampleReceived} label={t.sample} /></button></div></td>
+                                      <td className="px-5 py-3" onClick={(e) => e.stopPropagation()}><StatusDropdown status={req.status} onChange={(s) => updateRequestStatus(req.id, s)} t={t} /></td>
+                                      <td className="px-5 py-3" onClick={(e) => e.stopPropagation()}><div className="flex items-center gap-0.5"><button onClick={() => openRequestDetail(req)} className="p-1.5 hover:bg-gray-100 rounded-lg" title={t.editRequest}><Edit2 size={16} className="text-gray-400" /></button><button onClick={() => archiveRequest(req.id)} className="p-1.5 hover:bg-gray-100 rounded-lg"><Archive size={16} className="text-gray-400" /></button><button onClick={() => deleteRequest(req.id)} className="p-1.5 hover:bg-red-50 rounded-lg"><Trash2 size={16} className="text-gray-400" /></button></div></td>
+                                    </tr>
+                                  ))}
+                                  {newRowProject === projectName && newRowData && (
+                                    <tr className="bg-green-50/50">
+                                      <td className="px-5 py-2"><SingleSupplierDropdown options={suppliers} selected={newRowData.supplierId} onChange={(id) => setNewRowData({ ...newRowData, supplierId: id })} placeholder={t.supplier} excludeIds={getProjectSupplierIds(projectName)} /></td>
+                                      <td className="px-5 py-2"><input type="text" value={newRowData.ingredient} onChange={(e) => setNewRowData({ ...newRowData, ingredient: e.target.value })} placeholder={t.ingredient} className="w-full px-2 py-1.5 border border-gray-300 rounded text-sm" /></td>
+                                      <td className="px-5 py-2"><div className="relative"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 text-xs">€</span><input type="number" step="0.01" value={newRowData.price} onChange={(e) => setNewRowData({ ...newRowData, price: e.target.value })} className="w-20 pl-5 pr-2 py-1.5 border border-gray-300 rounded text-sm" /></div></td>
+                                      <td className="px-5 py-2"><div className="flex gap-1"><input type="number" value={newRowData.moqAmount} onChange={(e) => setNewRowData({ ...newRowData, moqAmount: e.target.value })} className="w-16 px-2 py-1.5 border border-gray-300 rounded text-sm" /><select value={newRowData.moqUnit} onChange={(e) => setNewRowData({ ...newRowData, moqUnit: e.target.value })} className="px-1 py-1.5 border border-gray-300 rounded text-sm"><option>KG</option><option>L</option><option>LBS</option></select></div></td>
+                                      <td className="px-5 py-2"><div className="flex gap-1"><input type="number" value={newRowData.leadTimeAmount} onChange={(e) => setNewRowData({ ...newRowData, leadTimeAmount: e.target.value })} className="w-12 px-2 py-1.5 border border-gray-300 rounded text-sm" /><select value={newRowData.leadTimeUnit} onChange={(e) => setNewRowData({ ...newRowData, leadTimeUnit: e.target.value })} className="px-1 py-1.5 border border-gray-300 rounded text-sm"><option value="dagen">{t.days}</option><option value="weken">{t.weeks}</option><option value="maanden">{t.months}</option></select></div></td>
+                                      <td className="px-5 py-2"><input type="date" value={newRowData.bbd || ''} onChange={(e) => setNewRowData({ ...newRowData, bbd: e.target.value || null })} className="px-2 py-1.5 border border-gray-300 rounded text-sm" /></td>
+                                      <td className="px-5 py-2"></td><td className="px-5 py-2"></td>
+                                      <td className="px-5 py-2"><div className="flex gap-1"><button onClick={handleSaveNewRow} className="p-1.5 bg-green-600 text-white rounded hover:bg-green-700"><Check size={14} /></button><button onClick={() => { setNewRowProject(null); setNewRowData(null); }} className="p-1.5 bg-gray-200 text-gray-600 rounded hover:bg-gray-300"><X size={14} /></button></div></td>
+                                    </tr>
+                                  )}
+                                </tbody>
+                              </table>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                    {Object.keys(groupedRequests).length === 0 && (
+                      <div className="bg-white rounded-xl p-12 text-center border border-gray-100">
+                        <FileText size={24} className="text-gray-300 mx-auto mb-3" />
+                        <h3 className="font-medium text-gray-900 mb-1">{t.noRequestsFound}</h3>
+                        <p className="text-sm text-gray-500 mb-4">{showArchived ? t.noArchivedRequests : t.startAddingRequest}</p>
+                        <button 
+                          onClick={() => { setRfqShowWizard(true); setRfqStep(1); }} 
+                          className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700"
+                        >
+                          <Plus size={18} />{t.newRequest}
+                        </button>
                       </div>
                     )}
                   </div>
-                );})}
-                {Object.keys(groupedRequests).length === 0 && <div className="bg-white rounded-xl p-12 text-center border border-gray-100"><FileText size={24} className="text-gray-300 mx-auto mb-3" /><h3 className="font-medium text-gray-900 mb-1">{t.noRequestsFound}</h3><p className="text-sm text-gray-500">{showArchived ? t.noArchivedRequests : t.startAddingRequest}</p></div>}
+                </>
+              )}
+
+              {/* RFQ Wizard */}
+              {rfqShowWizard && (
+                <>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <button 
+                        onClick={() => setRfqShowWizard(false)} 
+                        className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 mb-2"
+                      >
+                        <ArrowLeft size={16} /> {t.rfqBack}
+                      </button>
+                      <h1 className="text-2xl font-semibold text-gray-900">{t.rfqWizard}</h1>
+                      <p className="text-gray-500 mt-1">{t.rfqDescription}</p>
+                    </div>
+                  </div>
+
+              {/* Progress Steps */}
+              <div className="flex items-center justify-between max-w-2xl overflow-x-auto">
+                {[1, 2, 3, 4].map((step) => (
+                  <div key={step} className="flex items-center flex-shrink-0">
+                    <div className={`flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full font-semibold text-sm ${rfqStep >= step ? 'bg-green-600 text-white' : 'bg-gray-200 text-gray-500'}`}>
+                      {rfqStep > step ? <Check size={18} /> : step}
+                    </div>
+                    <span className={`ml-2 text-xs sm:text-sm font-medium hidden sm:inline ${rfqStep >= step ? 'text-gray-900' : 'text-gray-400'}`}>
+                      {step === 1 ? t.rfqStep1 : step === 2 ? t.rfqStep2 : step === 3 ? t.rfqStep3 : t.rfqStep4}
+                    </span>
+                    {step < 4 && <div className={`w-6 sm:w-12 h-0.5 mx-2 sm:mx-4 ${rfqStep > step ? 'bg-green-600' : 'bg-gray-200'}`} />}
+                  </div>
+                ))}
               </div>
+
+              {/* Step 1: Project */}
+              {rfqStep === 1 && (
+                <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 max-w-2xl">
+                  <h2 className="text-lg font-semibold text-gray-900 mb-4">{t.rfqStep1}</h2>
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1.5">{t.rfqProjectName} *</label>
+                      <input
+                        type="text"
+                        value={rfqProject.name}
+                        onChange={(e) => setRfqProject({ ...rfqProject, name: e.target.value })}
+                        placeholder={t.rfqProjectNamePlaceholder}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                        {t.rfqDeadline} <span className="text-gray-400 font-normal">({t.rfqDeadlineOptional})</span>
+                      </label>
+                      <input
+                        type="date"
+                        value={rfqProject.deadline}
+                        onChange={(e) => setRfqProject({ ...rfqProject, deadline: e.target.value })}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+                      />
+                    </div>
+                  </div>
+                  <div className="flex justify-end mt-6">
+                    <button
+                      onClick={() => rfqProject.name && setRfqStep(2)}
+                      disabled={!rfqProject.name}
+                      className="px-6 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center gap-2"
+                    >
+                      {t.rfqNext} <ChevronRight size={18} />
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Ingredients */}
+              {rfqStep === 2 && (
+                <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 max-w-3xl">
+                  <h2 className="text-lg font-semibold text-gray-900 mb-4">{t.rfqStep2}</h2>
+                  
+                  {/* Added Ingredients List */}
+                  {rfqIngredients.length > 0 && (
+                    <div className="space-y-3 mb-4">
+                      {rfqIngredients.map((item, index) => {
+                        const dbIngredient = ingredients.find(i => i.id === item.ingredientId);
+                        const supplierCount = dbIngredient?.suppliers?.length || 0;
+                        return (
+                          <div key={item.ingredientId} className="border border-gray-200 rounded-lg p-4">
+                            <div className="flex items-start justify-between mb-3">
+                              <div>
+                                <h3 className="font-medium text-gray-900">{item.name}</h3>
+                                {supplierCount > 0 ? (
+                                  <span className="text-xs text-green-600">{supplierCount} {t.rfqSuppliersInNetwork}</span>
+                                ) : (
+                                  <span className="text-xs text-gray-400">{t.rfqNoSuppliersInNetwork}</span>
+                                )}
+                              </div>
+                              <button onClick={() => setRfqIngredients(rfqIngredients.filter((_, i) => i !== index))} className="p-1 hover:bg-red-50 rounded">
+                                <Trash2 size={16} className="text-gray-400 hover:text-red-500" />
+                              </button>
+                            </div>
+                            <div className="grid grid-cols-2 gap-3">
+                              <div>
+                                <label className="block text-xs text-gray-500 mb-1">{t.rfqVolume}</label>
+                                <div className="flex gap-2">
+                                  <input
+                                    type="number"
+                                    value={item.volume}
+                                    onChange={(e) => {
+                                      const updated = [...rfqIngredients];
+                                      updated[index].volume = e.target.value;
+                                      setRfqIngredients(updated);
+                                    }}
+                                    placeholder="5000"
+                                    className="flex-1 px-3 py-1.5 border border-gray-300 rounded text-sm"
+                                  />
+                                  <span className="px-3 py-1.5 bg-gray-100 text-gray-600 rounded text-sm">{t.rfqVolumeUnit}</span>
+                                </div>
+                              </div>
+                              <div>
+                                <label className="block text-xs text-gray-500 mb-1">{t.rfqSpecs}</label>
+                                <input
+                                  type="text"
+                                  value={item.specs}
+                                  onChange={(e) => {
+                                    const updated = [...rfqIngredients];
+                                    updated[index].specs = e.target.value;
+                                    setRfqIngredients(updated);
+                                  }}
+                                  placeholder={t.rfqSpecsPlaceholder}
+                                  className="w-full px-3 py-1.5 border border-gray-300 rounded text-sm"
+                                />
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {/* Add Ingredient Section */}
+                  <div className={`border-2 border-dashed rounded-lg p-4 ${rfqIngredients.length > 0 ? 'border-gray-200 bg-gray-50' : 'border-green-300 bg-green-50'}`}>
+                    <div className="flex items-center gap-2 mb-3">
+                      <Plus size={18} className={rfqIngredients.length > 0 ? 'text-gray-500' : 'text-green-600'} />
+                      <span className={`text-sm font-medium ${rfqIngredients.length > 0 ? 'text-gray-700' : 'text-green-700'}`}>
+                        {rfqIngredients.length > 0 ? t.rfqAddAnotherIngredient : t.rfqSelectIngredient}
+                      </span>
+                    </div>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        value={rfqNewIngredientInput}
+                        onChange={(e) => { setRfqNewIngredientInput(e.target.value); setRfqShowIngredientDropdown(true); }}
+                        onFocus={() => setRfqShowIngredientDropdown(true)}
+                        placeholder={t.rfqSelectIngredient}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 bg-white"
+                      />
+                      {rfqShowIngredientDropdown && rfqNewIngredientInput && (
+                        <div className="absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-60 overflow-auto">
+                          {ingredients.filter(ing => 
+                            ing.name.toLowerCase().includes(rfqNewIngredientInput.toLowerCase()) &&
+                            !rfqIngredients.find(ri => ri.ingredientId === ing.id)
+                          ).map(ing => (
+                            <button
+                              key={ing.id}
+                              onClick={() => {
+                                setRfqIngredients([...rfqIngredients, { ingredientId: ing.id, name: ing.name, volume: '', specs: '', isNew: false }]);
+                                setRfqNewIngredientInput('');
+                                setRfqShowIngredientDropdown(false);
+                              }}
+                              className="w-full px-4 py-2.5 text-left hover:bg-gray-50 flex items-center justify-between"
+                            >
+                              <span className="text-sm font-medium text-gray-900">{ing.name}</span>
+                              <span className="text-xs text-green-600">{ing.suppliers.length} {t.rfqSuppliersInNetwork}</span>
+                            </button>
+                          ))}
+                          {!ingredients.some(ing => ing.name.toLowerCase() === rfqNewIngredientInput.toLowerCase()) && rfqNewIngredientInput.length > 2 && (
+                            <button
+                              onClick={() => {
+                                const newId = Date.now();
+                                const newIng = {
+                                  id: newId,
+                                  name: rfqNewIngredientInput,
+                                  category: '',
+                                  internalSku: '',
+                                  origins: [],
+                                  allergens: [],
+                                  suppliers: []
+                                };
+                                setIngredients([...ingredients, newIng]);
+                                setRfqIngredients([...rfqIngredients, { ingredientId: newId, name: rfqNewIngredientInput, volume: '', specs: '', isNew: true }]);
+                                setRfqNewIngredientInput('');
+                                setRfqShowIngredientDropdown(false);
+                              }}
+                              className="w-full px-4 py-2.5 text-left hover:bg-green-50 border-t border-gray-100 flex items-center gap-2"
+                            >
+                              <Plus size={16} className="text-green-600" />
+                              <span className="text-sm font-medium text-green-600">"{rfqNewIngredientInput}" {t.rfqNewIngredient}</span>
+                              <span className="text-xs text-gray-400 ml-auto">{t.rfqAddToDatabase}</span>
+                            </button>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {rfqIngredients.length === 0 && (
+                    <div className="text-center py-4 text-gray-400 text-sm">
+                      {t.rfqNoIngredients}
+                    </div>
+                  )}
+
+                  <div className="flex justify-between mt-6">
+                    <button onClick={() => setRfqStep(1)} className="px-6 py-2 text-gray-600 hover:bg-gray-100 rounded-lg font-medium flex items-center gap-2">
+                      <ArrowLeft size={18} /> {t.rfqBack}
+                    </button>
+                    <button
+                      onClick={() => rfqIngredients.length > 0 && setRfqStep(3)}
+                      disabled={rfqIngredients.length === 0}
+                      className="px-6 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center gap-2"
+                    >
+                      {t.rfqNext} <ChevronRight size={18} />
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Select Suppliers */}
+              {rfqStep === 3 && (
+                <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 max-w-4xl">
+                  <h2 className="text-lg font-semibold text-gray-900 mb-4">{t.rfqSelectSuppliers}</h2>
+                  
+                  <div className="space-y-6">
+                    {rfqIngredients.map((item) => {
+                      const dbIngredient = ingredients.find(i => i.id === item.ingredientId);
+                      const linkedSuppliers = dbIngredient?.suppliers || [];
+                      const otherSuppliers = suppliers.filter(s => !linkedSuppliers.some(ls => ls.supplierId === s.id));
+                      const selectedForThis = rfqSelectedSuppliers[item.ingredientId] || [];
+
+                      return (
+                        <div key={item.ingredientId} className="border border-gray-200 rounded-lg p-4">
+                          <div className="flex items-center justify-between mb-3">
+                            <div>
+                              <h3 className="font-medium text-gray-900">{item.name}</h3>
+                              <span className="text-xs text-gray-500">{item.volume} {t.rfqVolumeUnit} {item.specs && `· ${item.specs}`}</span>
+                            </div>
+                            <span className="text-sm text-green-600 font-medium">{selectedForThis.length} {t.rfqSelectedSuppliers}</span>
+                          </div>
+
+                          {/* Linked Suppliers */}
+                          {linkedSuppliers.length > 0 && (
+                            <div className="mb-3">
+                              <p className="text-xs font-medium text-gray-500 uppercase mb-2">{t.linkedSuppliers}</p>
+                              <div className="space-y-1">
+                                {linkedSuppliers.map(ls => {
+                                  const sup = suppliers.find(s => s.id === ls.supplierId);
+                                  const isSelected = selectedForThis.includes(ls.supplierId);
+                                  const moqNum = ls.moq ? parseInt(ls.moq.replace(/[^0-9]/g, '')) : null;
+                                  const volumeNum = item.volume ? parseInt(item.volume) : null;
+                                  const moqWarning = moqNum && volumeNum && volumeNum < moqNum;
+                                  return (
+                                    <label key={ls.supplierId} className={`flex items-center gap-3 p-2 rounded-lg cursor-pointer ${isSelected ? 'bg-green-50 border border-green-200' : 'hover:bg-gray-50'}`}>
+                                      <input
+                                        type="checkbox"
+                                        checked={isSelected}
+                                        onChange={() => {
+                                          const updated = { ...rfqSelectedSuppliers };
+                                          if (isSelected) {
+                                            updated[item.ingredientId] = selectedForThis.filter(id => id !== ls.supplierId);
+                                          } else {
+                                            updated[item.ingredientId] = [...selectedForThis, ls.supplierId];
+                                          }
+                                          setRfqSelectedSuppliers(updated);
+                                        }}
+                                        className="w-4 h-4 text-green-600 border-gray-300 rounded"
+                                      />
+                                      <div className="flex-1">
+                                        <span className="text-sm font-medium text-gray-900">{sup?.name}</span>
+                                        <span className="text-xs text-gray-500 ml-2">{sup?.country}</span>
+                                        {ls.moq && (
+                                          <div className="flex items-center gap-2 mt-0.5">
+                                            <span className="text-xs text-gray-500">MOQ: {ls.moq}</span>
+                                            {moqWarning && (
+                                              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-orange-100 text-orange-700 text-xs rounded">
+                                                <AlertTriangle size={10} />
+                                                {t.rfqMoqWarning}
+                                              </span>
+                                            )}
+                                          </div>
+                                        )}
+                                      </div>
+                                      {ls.price && <span className="text-sm text-gray-600">€{ls.price}/kg</span>}
+                                    </label>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* Other Suppliers */}
+                          {otherSuppliers.length > 0 && (
+                            <details className="group">
+                              <summary className="text-xs font-medium text-gray-500 uppercase cursor-pointer hover:text-gray-700 list-none flex items-center gap-1">
+                                <ChevronRight size={14} className="group-open:rotate-90 transition-transform" />
+                                {t.rfqOtherSuppliers} ({otherSuppliers.length})
+                              </summary>
+                              <div className="mt-2 space-y-1">
+                                {otherSuppliers.map(sup => {
+                                  const isSelected = selectedForThis.includes(sup.id);
+                                  return (
+                                    <label key={sup.id} className={`flex items-center gap-3 p-2 rounded-lg cursor-pointer ${isSelected ? 'bg-green-50 border border-green-200' : 'hover:bg-gray-50'}`}>
+                                      <input
+                                        type="checkbox"
+                                        checked={isSelected}
+                                        onChange={() => {
+                                          const updated = { ...rfqSelectedSuppliers };
+                                          if (isSelected) {
+                                            updated[item.ingredientId] = selectedForThis.filter(id => id !== sup.id);
+                                          } else {
+                                            updated[item.ingredientId] = [...selectedForThis, sup.id];
+                                          }
+                                          setRfqSelectedSuppliers(updated);
+                                        }}
+                                        className="w-4 h-4 text-green-600 border-gray-300 rounded"
+                                      />
+                                      <div className="flex-1">
+                                        <span className="text-sm font-medium text-gray-900">{sup.name}</span>
+                                        <span className="text-xs text-gray-500 ml-2">{sup.country}</span>
+                                      </div>
+                                    </label>
+                                  );
+                                })}
+                              </div>
+                            </details>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div className="flex justify-between mt-6">
+                    <button onClick={() => setRfqStep(2)} className="px-6 py-2 text-gray-600 hover:bg-gray-100 rounded-lg font-medium flex items-center gap-2">
+                      <ArrowLeft size={18} /> {t.rfqBack}
+                    </button>
+                    <button
+                      onClick={() => {
+                        const hasSuppliers = Object.values(rfqSelectedSuppliers).some(arr => arr.length > 0);
+                        if (hasSuppliers) setRfqStep(4);
+                      }}
+                      disabled={!Object.values(rfqSelectedSuppliers).some(arr => arr.length > 0)}
+                      className="px-6 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center gap-2"
+                    >
+                      {t.rfqNext} <ChevronRight size={18} />
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: Review & Send */}
+              {rfqStep === 4 && (
+                <div className="space-y-6 max-w-4xl">
+                  <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                    <h2 className="text-lg font-semibold text-gray-900 mb-2">{t.rfqReviewTitle}</h2>
+                    <p className="text-gray-500 text-sm mb-4">{t.rfqReviewDescription}</p>
+
+                    {/* Group by Supplier */}
+                    {(() => {
+                      // Build supplier -> ingredients map
+                      const supplierMap = {};
+                      Object.entries(rfqSelectedSuppliers).forEach(([ingredientId, supplierIds]) => {
+                        supplierIds.forEach(supplierId => {
+                          if (!supplierMap[supplierId]) supplierMap[supplierId] = [];
+                          const ing = rfqIngredients.find(i => i.ingredientId === parseInt(ingredientId));
+                          if (ing) supplierMap[supplierId].push(ing);
+                        });
+                      });
+
+                      return Object.entries(supplierMap).map(([supplierId, ings]) => {
+                        const sup = suppliers.find(s => s.id === parseInt(supplierId));
+                        const excludedForSupplier = rfqExcludedIngredients[supplierId] || [];
+                        const includedIngs = ings.filter(ing => !excludedForSupplier.includes(ing.ingredientId));
+                        const sentMethod = rfqSentMethods[supplierId] || null;
+                        const allExcluded = includedIngs.length === 0;
+                        
+                        // Generate email body (only included ingredients)
+                        const emailSubject = `RFQ: ${rfqProject.name}`;
+                        const emailBody = `Beste ${sup?.contactPerson || sup?.name},
+
+Graag ontvangen wij een offerte voor de volgende producten:
+
+${includedIngs.map(ing => `- ${ing.name}${ing.volume ? ` (${ing.volume} kg)` : ''}${ing.specs ? ` - ${ing.specs}` : ''}`).join('\n')}
+
+Graag ontvangen we informatie over:
+- Prijs per kg
+- MOQ
+- Levertijd
+- Specificaties
+
+${rfqProject.deadline ? `Deadline project: ${new Date(rfqProject.deadline).toLocaleDateString('nl-NL')}` : ''}
+
+Met vriendelijke groet`;
+
+                        return (
+                          <div key={supplierId} className={`border rounded-lg p-4 mb-4 ${sentMethod ? 'border-green-300 bg-green-50' : 'border-gray-200'}`}>
+                            <div className="flex items-center justify-between mb-3">
+                              <div className="flex items-center gap-3">
+                                <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${sentMethod ? 'bg-green-100' : 'bg-gray-100'}`}>
+                                  {sentMethod ? <Check size={20} className="text-green-600" /> : <Building2 size={20} className="text-gray-500" />}
+                                </div>
+                                <div>
+                                  <h3 className="font-medium text-gray-900">{sup?.name}</h3>
+                                  <span className="text-xs text-gray-500">
+                                    {sup?.contact} · {includedIngs.length} {t.rfqIngredients}
+                                    {excludedForSupplier.length > 0 && <span className="text-orange-600"> ({excludedForSupplier.length} {t.rfqExcludedCount})</span>}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                            
+                            {/* Ingredients with exclude toggles */}
+                            <div className="bg-gray-50 rounded-lg p-3 space-y-2 mb-4">
+                              {ings.map(ing => {
+                                const isExcluded = excludedForSupplier.includes(ing.ingredientId);
+                                return (
+                                  <div key={ing.ingredientId} className={`flex items-center justify-between text-sm ${isExcluded ? 'opacity-50' : ''}`}>
+                                    <div className="flex items-center gap-2">
+                                      <button
+                                        onClick={() => {
+                                          const updated = { ...rfqExcludedIngredients };
+                                          if (!updated[supplierId]) updated[supplierId] = [];
+                                          if (isExcluded) {
+                                            updated[supplierId] = updated[supplierId].filter(id => id !== ing.ingredientId);
+                                          } else {
+                                            updated[supplierId] = [...updated[supplierId], ing.ingredientId];
+                                          }
+                                          setRfqExcludedIngredients(updated);
+                                        }}
+                                        className={`w-5 h-5 rounded border flex items-center justify-center ${isExcluded ? 'bg-gray-200 border-gray-300' : 'bg-green-100 border-green-300'}`}
+                                      >
+                                        {!isExcluded && <Check size={12} className="text-green-600" />}
+                                      </button>
+                                      <span className={`text-gray-900 ${isExcluded ? 'line-through' : ''}`}>{ing.name}</span>
+                                    </div>
+                                    <span className="text-gray-500">{ing.volume} {t.rfqVolumeUnit} {ing.specs && `· ${ing.specs}`}</span>
+                                  </div>
+                                );
+                              })}
+                            </div>
+
+                            {/* Send Options */}
+                            {allExcluded ? (
+                              <div className="flex items-center gap-2 p-3 bg-orange-50 rounded-lg text-orange-700 text-sm">
+                                <AlertTriangle size={16} />
+                                {t.rfqAllExcluded}
+                              </div>
+                            ) : (
+                              <div className="flex gap-2">
+                                <a
+                                  href={`mailto:${sup?.contact}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`}
+                                  onClick={() => setRfqSentMethods({ ...rfqSentMethods, [supplierId]: 'email' })}
+                                  className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium flex items-center justify-center gap-1.5 ${sentMethod === 'email' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+                                >
+                                  <Mail size={14} />
+                                  {t.rfqSendViaEmail}
+                                </a>
+                                <button
+                                  onClick={() => {
+                                    if (sentMethod === 'manual') {
+                                      const updated = { ...rfqSentMethods };
+                                      delete updated[supplierId];
+                                      setRfqSentMethods(updated);
+                                    } else {
+                                      setRfqSentMethods({ ...rfqSentMethods, [supplierId]: 'manual' });
+                                    }
+                                  }}
+                                  className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium flex items-center justify-center gap-1.5 ${sentMethod === 'manual' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+                                >
+                                  {sentMethod === 'manual' ? <Check size={14} /> : <CheckSquare size={14} />}
+                                  {sentMethod === 'manual' ? t.rfqMarkedAsSent : t.rfqSendManually}
+                                </button>
+                                <button
+                                  onClick={() => {
+                                    navigator.clipboard.writeText(emailBody);
+                                    setRfqSentMethods({ ...rfqSentMethods, [supplierId]: 'copy' });
+                                    setRfqCopiedEmail(parseInt(supplierId));
+                                    setTimeout(() => setRfqCopiedEmail(null), 2000);
+                                  }}
+                                  className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium flex items-center justify-center gap-1.5 ${sentMethod === 'copy' ? 'bg-green-100 text-green-700' : rfqCopiedEmail === parseInt(supplierId) ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+                                >
+                                  {rfqCopiedEmail === parseInt(supplierId) ? <Check size={14} /> : <Clipboard size={14} />}
+                                  {rfqCopiedEmail === parseInt(supplierId) ? t.rfqEmailCopied : t.rfqCopyRequest}
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      });
+                    })()}
+                  </div>
+
+                  <div className="flex justify-between">
+                    <button onClick={() => setRfqStep(3)} className="px-6 py-2 text-gray-600 hover:bg-gray-100 rounded-lg font-medium flex items-center gap-2">
+                      <ArrowLeft size={18} /> {t.rfqBack}
+                    </button>
+                    <button
+                      onClick={() => {
+                        // Create project and requests, then reset
+                        const newProject = {
+                          id: Date.now(),
+                          name: rfqProject.name,
+                          startDate: new Date().toISOString().split('T')[0],
+                          endDate: rfqProject.deadline || null,
+                          archived: false
+                        };
+                        setProjects(prev => [...prev, newProject]);
+                        
+                        // Create requests for each ingredient/supplier combo (excluding excluded ones)
+                        const newRequests = [];
+                        Object.entries(rfqSelectedSuppliers).forEach(([ingredientId, supplierIds]) => {
+                          const ing = rfqIngredients.find(i => i.ingredientId === parseInt(ingredientId));
+                          supplierIds.forEach(supplierId => {
+                            // Check if this ingredient is excluded for this supplier
+                            const excludedForSupplier = rfqExcludedIngredients[supplierId] || [];
+                            if (excludedForSupplier.includes(parseInt(ingredientId))) return;
+                            
+                            const sup = suppliers.find(s => s.id === supplierId);
+                            const sentMethod = rfqSentMethods[supplierId] || null;
+                            newRequests.push({
+                              id: Date.now() + Math.random(),
+                              project: rfqProject.name,
+                              supplierId: supplierId,
+                              supplier: sup?.name,
+                              ingredient: ing?.name,
+                              price: null,
+                              moqAmount: null,
+                              moqUnit: 'KG',
+                              leadTimeAmount: null,
+                              leadTimeUnit: 'weken',
+                              responseReceived: false,
+                              specReceived: false,
+                              sampleReceived: false,
+                              notes: ing?.specs || '',
+                              status: 'pending',
+                              createdAt: new Date().toISOString().split('T')[0],
+                              archived: false,
+                              sentMethod: sentMethod
+                            });
+                          });
+                        });
+                        setRequests(prev => [...prev, ...newRequests]);
+                        
+                        // Reset wizard and return to overview
+                        setRfqStep(1);
+                        setRfqProject({ name: '', deadline: '' });
+                        setRfqIngredients([]);
+                        setRfqSelectedSuppliers({});
+                        setRfqExcludedIngredients({});
+                        setRfqSentMethods({});
+                        setRfqShowWizard(false);
+                      }}
+                      className="px-6 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 flex items-center gap-2"
+                    >
+                      <Check size={18} /> {t.rfqSend}
+                    </button>
+                  </div>
+                </div>
+              )}
+                </>
+              )}
             </div>
           )}
+
+          {/* Requests */}
 
           {/* Tasks */}
           {activeTab === 'tasks' && !selectedSupplier && !selectedIngredient && (
@@ -1557,7 +2303,7 @@ export default function NutradaApp() {
           {/* New Request */}
           {activeTab === 'new-request' && !selectedSupplier && !selectedIngredient && (
             <div className="max-w-2xl">
-              <button onClick={() => setActiveTab('requests')} className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-700 mb-6"><ArrowLeft size={16} />{t.backToRequests}</button>
+              <button onClick={() => setActiveTab('rfq')} className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-700 mb-6"><ArrowLeft size={16} />{t.backToRequests}</button>
               <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
                 <div className="px-6 py-5 border-b border-gray-100"><h2 className="text-lg font-semibold text-gray-900">{t.newRequestTitle}</h2><p className="text-sm text-gray-500 mt-1">{t.sendRequestToSuppliers}</p></div>
                 <div className="p-6 space-y-5">
@@ -1600,7 +2346,7 @@ export default function NutradaApp() {
                 </div>
                 <div className="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
                   <p className="text-sm text-gray-500">{newRequest.selectedSuppliers.length > 0 ? `${newRequest.selectedSuppliers.length} ${t.willBeCreated}` : t.selectAtLeastOne}</p>
-                  <div className="flex gap-3"><button onClick={() => setActiveTab('requests')} className="px-4 py-2 text-sm font-medium text-gray-600">{t.cancel}</button><button onClick={handleAddRequests} disabled={!newRequest.project || !newRequest.ingredient || newRequest.selectedSuppliers.length === 0} className="px-4 py-2 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed">{t.sendRequests}</button></div>
+                  <div className="flex gap-3"><button onClick={() => setActiveTab('rfq')} className="px-4 py-2 text-sm font-medium text-gray-600">{t.cancel}</button><button onClick={handleAddRequests} disabled={!newRequest.project || !newRequest.ingredient || newRequest.selectedSuppliers.length === 0} className="px-4 py-2 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed">{t.sendRequests}</button></div>
                 </div>
               </div>
             </div>
@@ -1868,6 +2614,86 @@ export default function NutradaApp() {
                               {selectedSupplier.products.map((prod, i) => {
                                 const linked = isProductLinked(selectedSupplier.id, prod.name);
                                 const matchingIng = getMatchingIngredient(prod.name);
+                                const isEditing = editingProduct?.supplierId === selectedSupplier.id && editingProduct?.productId === prod.id;
+                                
+                                if (isEditing) {
+                                  return (
+                                    <tr key={prod.id} className="bg-yellow-50">
+                                      <td className="px-4 py-3">
+                                        <span className="inline-flex items-center gap-1.5 px-2 py-1 bg-yellow-100 text-yellow-700 text-xs rounded-full font-medium">
+                                          <Edit2 size={12} />
+                                          {t.editProduct}
+                                        </span>
+                                      </td>
+                                      <td className="px-4 py-2">
+                                        <input 
+                                          type="text" 
+                                          value={editingProductData?.category || ''} 
+                                          onChange={(e) => setEditingProductData({ ...editingProductData, category: e.target.value })}
+                                          className="w-24 px-2 py-1 border border-gray-300 rounded text-sm"
+                                          placeholder={t.category}
+                                        />
+                                      </td>
+                                      <td className="px-4 py-2">
+                                        <input 
+                                          type="text" 
+                                          value={editingProductData?.name || ''} 
+                                          onChange={(e) => setEditingProductData({ ...editingProductData, name: e.target.value })}
+                                          className="w-full px-2 py-1 border border-gray-300 rounded text-sm"
+                                          placeholder={t.productName}
+                                        />
+                                      </td>
+                                      <td className="px-4 py-2">
+                                        <input 
+                                          type="text" 
+                                          value={editingProductData?.sku || ''} 
+                                          onChange={(e) => setEditingProductData({ ...editingProductData, sku: e.target.value })}
+                                          className="w-24 px-2 py-1 border border-gray-300 rounded text-sm font-mono"
+                                          placeholder="SKU"
+                                        />
+                                      </td>
+                                      <td className="px-4 py-2">
+                                        <div className="flex items-center gap-1">
+                                          <span className="text-gray-400 text-sm">€</span>
+                                          <input 
+                                            type="number" 
+                                            step="0.01"
+                                            value={editingProductData?.price || ''} 
+                                            onChange={(e) => setEditingProductData({ ...editingProductData, price: e.target.value })}
+                                            className="w-20 px-2 py-1 border border-gray-300 rounded text-sm"
+                                            placeholder="0.00"
+                                          />
+                                        </div>
+                                      </td>
+                                      <td className="px-4 py-2">
+                                        <input 
+                                          type="text" 
+                                          value={editingProductData?.moq || ''} 
+                                          onChange={(e) => setEditingProductData({ ...editingProductData, moq: e.target.value })}
+                                          className="w-24 px-2 py-1 border border-gray-300 rounded text-sm"
+                                          placeholder="100 KG"
+                                        />
+                                      </td>
+                                      <td className="px-4 py-2">
+                                        <div className="flex gap-1">
+                                          <button 
+                                            onClick={handleSaveEditProduct}
+                                            className="p-1.5 bg-green-600 text-white rounded hover:bg-green-700"
+                                          >
+                                            <Check size={14} />
+                                          </button>
+                                          <button 
+                                            onClick={() => { setEditingProduct(null); setEditingProductData(null); }}
+                                            className="p-1.5 bg-gray-200 text-gray-600 rounded hover:bg-gray-300"
+                                          >
+                                            <X size={14} />
+                                          </button>
+                                        </div>
+                                      </td>
+                                    </tr>
+                                  );
+                                }
+                                
                                 return (
                                   <tr key={prod.id} className={`${i % 2 === 0 ? 'bg-white' : 'bg-gray-50/30'} ${linked ? 'bg-green-50/50' : ''}`}>
                                     <td className="px-4 py-3">
@@ -1894,21 +2720,39 @@ export default function NutradaApp() {
                                     <td className="px-4 py-3"><span className="text-sm font-medium text-gray-900">{formatPrice(prod.price)}</span></td>
                                     <td className="px-4 py-3"><span className="text-sm text-gray-600">{prod.moq || '-'}</span></td>
                                     <td className="px-4 py-3 text-right">
-                                      {linked ? (
+                                      <div className="flex items-center justify-end gap-1">
                                         <button 
-                                          onClick={() => handleUnlinkProduct(selectedSupplier.id, prod.name)}
-                                          className="text-xs text-red-600 hover:text-red-700 font-medium hover:bg-red-50 px-2 py-1 rounded"
+                                          onClick={() => {
+                                            setEditingProduct({ supplierId: selectedSupplier.id, productId: prod.id });
+                                            setEditingProductData({ 
+                                              name: prod.name, 
+                                              sku: prod.sku || '', 
+                                              price: prod.price || '', 
+                                              moq: prod.moq || '',
+                                              category: prod.category || ''
+                                            });
+                                          }}
+                                          className="p-1.5 hover:bg-gray-100 rounded-lg"
+                                          title={t.editProduct}
                                         >
-                                          {t.unlinkFromInventory}
+                                          <Edit2 size={14} className="text-gray-400 hover:text-gray-600" />
                                         </button>
-                                      ) : (
-                                        <button 
-                                          onClick={() => handleLinkProduct(selectedSupplier, prod)}
-                                          className="text-xs text-green-600 hover:text-green-700 font-medium hover:bg-green-50 px-2 py-1 rounded"
-                                        >
-                                          {t.linkToInventory}
-                                        </button>
-                                      )}
+                                        {linked ? (
+                                          <button 
+                                            onClick={() => handleUnlinkProduct(selectedSupplier.id, prod.name)}
+                                            className="text-xs text-red-600 hover:text-red-700 font-medium hover:bg-red-50 px-2 py-1 rounded"
+                                          >
+                                            {t.unlinkFromInventory}
+                                          </button>
+                                        ) : (
+                                          <button 
+                                            onClick={() => handleLinkProduct(selectedSupplier, prod)}
+                                            className="text-xs text-green-600 hover:text-green-700 font-medium hover:bg-green-50 px-2 py-1 rounded"
+                                          >
+                                            {t.linkToInventory}
+                                          </button>
+                                        )}
+                                      </div>
                                     </td>
                                   </tr>
                                 );
@@ -1974,6 +2818,7 @@ export default function NutradaApp() {
                   { id: 'team', icon: Users, label: t.teamMembers },
                   { id: 'products', icon: Package, label: t.productSettings },
                   { id: 'requests', icon: FileText, label: t.requestSettings },
+                  { id: 'email', icon: Mail, label: t.emailTemplate },
                 ].map(tab => (
                   <button key={tab.id} onClick={() => setSettingsTab(tab.id)} className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors ${settingsTab === tab.id ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}>
                     <tab.icon size={16} />
@@ -2222,6 +3067,49 @@ export default function NutradaApp() {
                       <input type="text" value={newReasonText} onChange={(e) => setNewReasonText(e.target.value)} onKeyPress={(e) => e.key === 'Enter' && handleAddRejectionReason()} placeholder={t.reasonPlaceholder} className="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm" />
                       <button onClick={handleAddRejectionReason} className="px-4 py-2 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700 flex items-center gap-2"><Plus size={16} />{t.addReason}</button>
                     </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Email Template Settings */}
+              {settingsTab === 'email' && (
+                <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden max-w-2xl">
+                  <div className="px-6 py-4 border-b border-gray-100">
+                    <h3 className="font-semibold text-gray-900">{t.emailTemplate}</h3>
+                    <p className="text-sm text-gray-500 mt-1">{t.emailTemplateDesc}</p>
+                  </div>
+                  <div className="p-6 space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1.5">{t.emailSubjectTemplate}</label>
+                      <input 
+                        type="text" 
+                        value={emailTemplate.subject} 
+                        onChange={(e) => setEmailTemplate({ ...emailTemplate, subject: e.target.value })}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1.5">{t.emailBodyTemplate}</label>
+                      <textarea 
+                        value={emailTemplate.body} 
+                        onChange={(e) => setEmailTemplate({ ...emailTemplate, body: e.target.value })}
+                        rows={12}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm font-mono resize-none"
+                      />
+                    </div>
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <p className="text-sm font-medium text-gray-700 mb-2">{t.templateVariables}</p>
+                      <div className="flex flex-wrap gap-2">
+                        {['{projectName}', '{contactPerson}', '{supplierName}', '{ingredientList}', '{deadline}'].map(variable => (
+                          <code key={variable} className="px-2 py-1 bg-white border border-gray-200 rounded text-xs text-gray-600">{variable}</code>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="px-6 py-4 bg-gray-50 border-t border-gray-100 flex justify-end">
+                    <button className="px-4 py-2 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700 flex items-center gap-2">
+                      <Check size={16} />{t.saveTemplate}
+                    </button>
                   </div>
                 </div>
               )}
@@ -2495,8 +3383,71 @@ export default function NutradaApp() {
           </div>
         </div>
       )}
+
+      {/* Welcome Overlay */}
+      {showWelcomeOverlay && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center">
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+          <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-4 overflow-hidden">
+            {/* Close button */}
+            <button onClick={() => setShowWelcomeOverlay(false)} className="absolute top-4 right-4 p-2 hover:bg-gray-100 rounded-full z-10">
+              <X size={20} className="text-gray-500" />
+            </button>
+            
+            {/* Header */}
+            <div className="bg-gradient-to-br from-green-600 to-green-700 px-8 pt-10 pb-8 text-center text-white">
+              <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <span className="text-3xl font-bold">N</span>
+              </div>
+              <h1 className="text-2xl font-bold mb-2">{t.welcomeTitle}</h1>
+              <p className="text-green-100">{t.welcomeSubtitle}</p>
+            </div>
+            
+            {/* Points */}
+            <div className="px-8 py-6 space-y-5">
+              <div className="flex gap-4">
+                <div className="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <Building2 size={20} className="text-purple-600" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-gray-900">{t.welcomePoint1Title}</h3>
+                  <p className="text-sm text-gray-500 mt-0.5">{t.welcomePoint1Desc}</p>
+                </div>
+              </div>
+              
+              <div className="flex gap-4">
+                <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <FileText size={20} className="text-blue-600" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-gray-900">{t.welcomePoint2Title}</h3>
+                  <p className="text-sm text-gray-500 mt-0.5">{t.welcomePoint2Desc}</p>
+                </div>
+              </div>
+              
+              <div className="flex gap-4">
+                <div className="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <TrendingUp size={20} className="text-orange-600" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-gray-900">{t.welcomePoint3Title}</h3>
+                  <p className="text-sm text-gray-500 mt-0.5">{t.welcomePoint3Desc}</p>
+                </div>
+              </div>
+            </div>
+            
+            {/* CTA Button */}
+            <div className="px-8 pb-8">
+              <button onClick={() => setShowWelcomeOverlay(false)} className="w-full py-3 bg-green-600 text-white rounded-xl font-semibold hover:bg-green-700 transition-colors">
+                {t.welcomeGetStarted} →
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
 
 const ChevronLeft = ({ size = 24, className = '' }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="m15 18-6-6 6-6"/></svg>;
+
